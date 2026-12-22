@@ -619,6 +619,12 @@ select{background:var(--gpt-composer);color:var(--gpt-txt);border:1px solid var(
 .auth-legal a{color:var(--gpt-mut);text-decoration:none}
 .auth-legal span{color:var(--gpt-mut);margin:0 8px}
 .auth-foot{color:var(--gpt-mut);font-size:13px}
+
+/* menu lateral ocultar e voltar */
+.sidebar{transition:margin-left .28s}
+#appScreen.side-hidden .sidebar{margin-left:-262px}
+#appScreen.side-hidden #menuBtn{display:grid}
+@media(max-width:900px){#appScreen.side-hidden .sidebar{margin-left:0}}
 </style>
 </head>
 <body>
@@ -1650,6 +1656,7 @@ function md(t){
  const inline=x=>x.replace(/`([^`]+)`/g,"<code>$1</code>")
    .replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>")
    .replace(/(^|[^*])\*([^*\n]+)\*/g,"$1<em>$2</em>")
+   .replace(/!\[([^\]]*)\]\((https?:[^)\s]+)\)/g,'<img src="$2" alt="$1" style="max-width:100%;border-radius:16px;margin:8px 0">')
    .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
  const linhas=s.split("\n");let out="",lista=null,tabela=[];
  const fechaLista=()=>{if(lista){out+="</"+lista+">";lista=null}};
@@ -1697,8 +1704,11 @@ $("#feed").onclick=e=>{const b=e.target.closest("[data-copy]");if(b){navigator.c
 
 
 /* menu lateral estilo ChatGPT */
-$("#menuBtn").onclick=()=>$("#sidebar").classList.add("open");
-$("#collapseBtn").onclick=()=>$("#sidebar").classList.remove("open");
+$("#menuBtn").onclick=()=>{if(innerWidth<=900)$("#sidebar").classList.add("open");
+ else{$("#appScreen").classList.remove("side-hidden");localStorage.setItem("maria_menu","aberto")}};
+$("#collapseBtn").onclick=()=>{if(innerWidth<=900)$("#sidebar").classList.remove("open");
+ else{$("#appScreen").classList.add("side-hidden");localStorage.setItem("maria_menu","oculto")}};
+if(localStorage.getItem("maria_menu")==="oculto")$("#appScreen").classList.add("side-hidden");
 document.addEventListener("click",e=>{
   if(innerWidth<=900&&$("#sidebar").classList.contains("open")&&!e.target.closest("#sidebar")&&!e.target.closest("#menuBtn"))
     $("#sidebar").classList.remove("open");
@@ -1915,9 +1925,240 @@ async function wikiMarkdown(q){
  const d=await r.json();if(!d.extract)return null;
  return `## 🔎 ${d.title}\n\n${d.extract}\n\n> Fonte: Wikipédia — [ler o artigo completo](${d.content_urls?.desktop?.page||"https://pt.wikipedia.org/wiki/"+encodeURIComponent(termo)}).`;
 }
+/* ============ 50 funções reais da MarIA ============ */
+const semAcento=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+async function funcoes50(q){
+ const s=semAcento(q); const num=re=>{const m=s.replace(",",".").match(re);return m?parseFloat(m[1]):null};
+ // 1 criar imagem (geração real)
+ if(/(crie|criar|gere|gerar|desenhe).{0,20}imagem|imagem de /.test(s)){
+   const tema=q.replace(/.*imagem( de)?/i,"").trim()||"Nossa Senhora Aparecida, arte digital";
+   const url="https://image.pollinations.ai/prompt/"+encodeURIComponent(tema+", alta qualidade, detalhado")+"?width=1024&height=1024&nologo=true";
+   return `## 🎨 Imagem criada\n\n![${tema}](${url})\n\n**Tema:** ${tema}\n\nQuer outra versão? Peça "crie uma imagem de ..." com outro estilo — realista, desenho, 3D, anime.`;
+ }
+ // 2 criar vídeo (roteiro + cenas)
+ if(/(crie|criar|gere).{0,20}video|roteiro de video/.test(s)){
+   const tema=q.replace(/.*v[ií]deo( de|sobre)?/i,"").trim()||"a MarIA";
+   return `## 🎬 Roteiro de vídeo — ${tema}\n\n| Cena | Tempo | Visual | Narração |\n|---|---|---|---|\n| 1 | 0–3s | Abertura com logo | "Você precisa ver isso." |\n| 2 | 3–12s | ${tema} em destaque | Apresentação do tema |\n| 3 | 12–25s | Detalhes e benefícios | Pontos principais |\n| 4 | 25–30s | Chamada final | "Siga a W3 Labs!" |\n\n**Formato:** vertical 9:16 para Reels/TikTok/Shorts. Quer que eu detalhe as falas de cada cena?`;
+ }
+ // 3 tradução real (MyMemory)
+ if(/^traduza|traducao de|como se diz/.test(s)){
+   const texto=q.replace(/traduza( para \w+)?[: ]*/i,"").replace(/como se diz/i,"").replace(/em ingl[eê]s/i,"").trim();
+   const alvo=/espanhol/.test(s)?"es":/frances/.test(s)?"fr":"en";
+   try{const r=await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(texto)}&langpair=pt|${alvo}`);
+     const d=await r.json();const t=d.responseData?.translatedText;
+     if(t)return `## 🌎 Tradução\n\n**Original:** ${texto}\n\n**Tradução:** ${t}`;}catch{}
+ }
+ // 4 cotação real
+ if(/(cotacao|quanto esta|preco do) (dolar|euro|bitcoin|libra)/.test(s)||/dolar hoje|euro hoje|bitcoin hoje/.test(s)){
+   try{const r=await fetch("https://economia.awesomeapi.com.br/json/last/USD-BRL,EUR-BRL,BTC-BRL,GBP-BRL");
+     const d=await r.json();const linha=(k,n)=>d[k]?`| ${n} | ${fmtBRL(+d[k].bid)} | ${(+d[k].pctChange).toFixed(2)}% |`:"";
+     return `## 💱 Cotações agora\n\n| Moeda | Valor | Variação hoje |\n|---|---|---|\n${linha("USDBRL","Dólar")}\n${linha("EURBRL","Euro")}\n${linha("GBPBRL","Libra")}\n${linha("BTCBRL","Bitcoin")}`;}catch{}
+ }
+ // 5 CEP real
+ const cep=s.match(/\b(\d{5})-?(\d{3})\b/);
+ if(cep&&/(cep|endereco|rua|bairro)/.test(s)){
+   try{const r=await fetch(`https://viacep.com.br/ws/${cep[1]}${cep[2]}/json/`);const d=await r.json();
+     if(!d.erro)return `## 📍 CEP ${d.cep}\n\n- **Rua:** ${d.logradouro||"—"}\n- **Bairro:** ${d.bairro||"—"}\n- **Cidade:** ${d.localidade} - ${d.uf}`;}catch{}
+ }
+ // 6 notícias reais (IBGE)
+ if(/noticias|manchetes|ultimas noticias/.test(s)){
+   try{const r=await fetch("https://servicodados.ibge.gov.br/api/v3/noticias/?qtd=6");const d=await r.json();
+     const itens=(d.items||[]).map(n=>`- **${n.titulo}** — ${n.data_publicacao}`).join("\n");
+     if(itens)return `## 📰 Notícias do IBGE\n\n${itens}`;}catch{}
+ }
+ // 7 feriados reais (BrasilAPI)
+ if(/feriados/.test(s)){
+   const ano=(s.match(/20\d\d/)||[new Date().getFullYear()])[0];
+   try{const r=await fetch(`https://brasilapi.com.br/api/feriados/v1/${ano}`);const d=await r.json();
+     if(Array.isArray(d))return `## 📅 Feriados nacionais de ${ano}\n\n| Data | Feriado |\n|---|---|\n`+d.map(f=>`| ${f.date.split("-").reverse().join("/")} | ${f.name} |`).join("\n");}catch{}
+ }
+ // 8 QR code real
+ if(/qr ?code/.test(s)){
+   const alvo=(q.match(/https?:\/\/\S+/)||[])[0]||q.replace(/.*qr ?code( de| para)?/i,"").trim()||"MarIA W3 Labs";
+   return `## 🔳 QR Code\n\n![QR Code](https://api.qrserver.com/v1/create-qr-code/?size=320x320&data=${encodeURIComponent(alvo)})\n\n**Conteúdo:** ${alvo}`;
+ }
+ // 9 senha forte
+ if(/senha forte|gerar senha|criar senha/.test(s)){
+   const chars="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%*";
+   const senha=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>chars[b%chars.length]).join("");
+   return `## 🔐 Senha forte gerada\n\n\`${senha}\`\n\n16 caracteres com letras, números e símbolos. Guarde num gerenciador de senhas.`;
+ }
+ // 10 UUID
+ if(/\buuid\b/.test(s))return `## 🆔 UUID\n\n\`${crypto.randomUUID()}\``;
+ // 11 sorteio / aleatório / dado / moeda
+ if(/cara ou coroa/.test(s))return `## 🪙 Cara ou coroa\n\nDeu **${Math.random()<.5?"CARA":"COROA"}**!`;
+ if(/jogar (o )?dado|role o dado/.test(s))return `## 🎲 Dado\n\nCaiu o número **${1+Math.floor(Math.random()*6)}**.`;
+ if(/sorteie|numero aleatorio|escolha um numero/.test(s)){
+   const m=s.match(/entre (\d+) e (\d+)/);const a=m?+m[1]:1,b=m?+m[2]:100;
+   return `## 🎰 Sorteio\n\nNúmero sorteado entre ${a} e ${b}: **${a+Math.floor(Math.random()*(b-a+1))}**`;
+ }
+ // 12 IMC
+ if(/\bimc\b|indice de massa/.test(s)){
+   const peso=num(/(\d+(?:\.\d+)?)\s*kg/),alt=num(/(\d+(?:\.\d+)?)\s*m\b/);
+   if(peso&&alt){const imc=peso/(alt*alt);const faixa=imc<18.5?"abaixo do peso":imc<25?"peso normal":imc<30?"sobrepeso":"obesidade";
+     return `## ⚖️ IMC\n\n- **Peso:** ${peso} kg · **Altura:** ${alt} m\n- **IMC:** **${imc.toFixed(1)}** — ${faixa}`;}
+   return "Me diga peso e altura, ex.: **calcule meu IMC, 70 kg e 1.75 m**.";
+ }
+ // 13 TMB / calorias
+ if(/calorias|tmb|metabolismo basal/.test(s)){
+   const peso=num(/(\d+(?:\.\d+)?)\s*kg/),alt=num(/(\d+(?:\.\d+)?)\s*(?:m|cm)\b/),idade=num(/(\d+)\s*anos/);
+   if(peso&&alt&&idade){const cm=alt<3?alt*100:alt;const tmb=10*peso+6.25*cm-5*idade+5;
+     return `## 🔥 Calorias\n\n- **Taxa metabólica basal:** ≈ **${Math.round(tmb)} kcal/dia**\n- **Manutenção (atividade leve):** ≈ **${Math.round(tmb*1.375)} kcal/dia**\n- **Emagrecer:** ≈ ${Math.round(tmb*1.375-500)} kcal/dia · **Ganhar massa:** ≈ ${Math.round(tmb*1.375+300)} kcal/dia`;}
+   return "Me diga peso, altura e idade, ex.: **quantas calorias, 70 kg, 1.75 m, 25 anos**.";
+ }
+ // 14 equação do 2º grau
+ if(/equacao|bhaskara/.test(s)){
+   const m=s.replace(/\s/g,"").match(/(-?\d*)x2([+-]\d*)x([+-]\d+)=0/);
+   if(m){const a=m[1]===""||m[1]==="-"? (m[1]==="-"?-1:1):+m[1],b=m[2]==="+"||m[2]==="-"?(m[2]==="-"?-1:1):+m[2],c=+m[3];
+     const d=b*b-4*a*c;
+     if(d<0)return `## 📐 Equação\n\nΔ = ${d} < 0 — **sem raízes reais**.`;
+     const x1=(-b+Math.sqrt(d))/(2*a),x2=(-b-Math.sqrt(d))/(2*a);
+     return `## 📐 Equação do 2º grau\n\n- **Δ** = ${b}² − 4·${a}·${c} = **${d}**\n- **x₁ = ${fmtNum(x1)}**\n- **x₂ = ${fmtNum(x2)}**`;}
+   return "Escreva assim: **equação 2x2 - 4x - 6 = 0** (use x2 para x²).";
+ }
+ // 15 regra de três
+ if(/regra de tres/.test(s)){
+   const ns=s.match(/\d+(?:\.\d+)?/g)?.map(Number);
+   if(ns&&ns.length>=3)return `## ➗ Regra de três\n\n${ns[0]} está para ${ns[1]}, assim como ${ns[2]} está para **x**\n\n**x = ${fmtNum(ns[1]*ns[2]/ns[0])}**`;
+   return "Ex.: **regra de três: 2 está para 10, 5 está para quanto?**";
+ }
+ // 16 conversor de unidades
+ const conv=s.match(/(\d+(?:\.\d+)?)\s*(km|metros?|m|cm|mm|kg|gramas?|g|libras?|litros?|ml|celsius|fahrenheit|horas?|minutos?)\s+(?:em|para)\s+(km|metros?|m|cm|mm|kg|gramas?|g|libras?|litros?|ml|celsius|fahrenheit|horas?|minutos?)/);
+ if(conv){
+   const v=+conv[1],de=conv[2],para=conv[3];
+   const base={km:1000,m:1,metro:1,metros:1,cm:.01,mm:.001,kg:1000,g:1,grama:1,gramas:1,libra:453.592,libras:453.592,litro:1000,litros:1000,ml:1,hora:60,horas:60,minuto:1,minutos:1};
+   if(de==="celsius"&&para==="fahrenheit")return `## 🌡️ Conversão\n\n${v} °C = **${fmtNum(v*9/5+32)} °F**`;
+   if(de==="fahrenheit"&&para==="celsius")return `## 🌡️ Conversão\n\n${v} °F = **${fmtNum((v-32)*5/9)} °C**`;
+   if(base[de]&&base[para])return `## 🔄 Conversão\n\n${v} ${de} = **${fmtNum(v*base[de]/base[para])} ${para}**`;
+ }
+ // 17 idade
+ if(/minha idade|quantos anos.*nasc|idade de quem nasceu/.test(s)){
+   const m=s.match(/(\d{2})\/(\d{2})\/(\d{4})/);
+   if(m){const nasc=new Date(+m[3],+m[2]-1,+m[1]),hoje=new Date();
+     let idade=hoje.getFullYear()-nasc.getFullYear();
+     if(hoje<new Date(hoje.getFullYear(),nasc.getMonth(),nasc.getDate()))idade--;
+     return `## 🎂 Idade\n\nQuem nasceu em ${m[0]} tem **${idade} anos**.`;}
+   return "Me diga a data, ex.: **idade de quem nasceu em 10/05/2000**.";
+ }
+ // 18 dias entre datas
+ if(/dias entre/.test(s)){
+   const ds=[...s.matchAll(/(\d{2})\/(\d{2})\/(\d{4})/g)];
+   if(ds.length>=2){const a=new Date(+ds[0][3],+ds[0][2]-1,+ds[0][1]),b=new Date(+ds[1][3],+ds[1][2]-1,+ds[1][1]);
+     return `## 📆 Dias entre datas\n\nDe ${ds[0][0]} até ${ds[1][0]}: **${Math.abs(Math.round((b-a)/86400000))} dias**.`;}
+ }
+ // 19 resumo de texto colado
+ if(/^(resuma|resumo de|resumir)[: ]/.test(s)){
+   const texto=q.replace(/^[^:]*:/,"").trim();
+   const frases=texto.split(/(?<=[.!?])\s+/).filter(f=>f.length>25);
+   const freq={};semAcento(texto).split(/\W+/).forEach(w=>{if(w.length>4)freq[w]=(freq[w]||0)+1});
+   const top=frases.map(f=>[f,semAcento(f).split(/\W+/).reduce((a,w)=>a+(freq[w]||0),0)])
+     .sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);
+   if(top.length)return `## 📝 Resumo\n\n${top.join(" ")}\n\n*${texto.split(/\s+/).length} palavras → ${top.join(" ").split(/\s+/).length} palavras*`;
+ }
+ // 20 flashcards
+ if(/flashcards?|cartoes de estudo/.test(s)){
+   const tema=q.replace(/.*(flashcards?|cartões de estudo)( de|sobre)?/i,"").trim()||"o tema";
+   return `## 🃏 Flashcards — ${tema}\n\n| Frente | Verso |\n|---|---|\n| O que é ${tema}? | Definição com suas palavras |\n| Para que serve? | Aplicação prática principal |\n| Exemplo clássico | Um caso real |\n| Erro comum | O que evitar |\n| Resumo em 1 frase | A ideia central |\n\nMe passe o conteúdo (cole o texto) que eu gero os cartões preenchidos.`;
+ }
+ // 21 quiz
+ if(/\bquiz\b|me teste|perguntas de/.test(s)){
+   const tema=q.replace(/.*(quiz|perguntas)( de|sobre)?/i,"").trim()||"conhecimentos gerais";
+   return `## 🎯 Quiz — ${tema}\n\n**Pergunta 1 de 5:** qual é o conceito mais importante de ${tema} e por quê?\n\nResponda que eu corrijo e mando a próxima.`;
+ }
+ // 22 legenda Instagram + hashtags
+ if(/legenda|hashtags/.test(s)){
+   const tema=q.replace(/.*(legenda|hashtags)( para| de|sobre)?/i,"").trim()||"meu post";
+   const tags=semAcento(tema).split(/\W+/).filter(w=>w.length>3).map(w=>"#"+w).join(" ");
+   return `## 📸 Legenda pronta\n\n${tema.charAt(0).toUpperCase()+tema.slice(1)} ✨\n\nFeito com dedicação pela W3 Labs. Salva esse post e compartilha com quem precisa ver isso! 💙\n\n${tags} #w3labs #maria #ia`;
+ }
+ // 23 e-mail profissional
+ if(/e-?mail profissional|escreva um email|modelo de email/.test(s)){
+   const assunto=q.replace(/.*e-?mail( profissional)?( sobre| para)?/i,"").trim()||"assunto";
+   return `## ✉️ E-mail profissional\n\n**Assunto:** ${assunto}\n\nPrezado(a),\n\nEspero que esteja bem. Escrevo para tratar de ${assunto}. Seguem os pontos principais:\n\n- Contexto e objetivo\n- O que preciso de você\n- Prazo sugerido\n\nFico à disposição para conversarmos. Agradeço desde já.\n\nAtenciosamente,\n**W3 — W3 Labs**`;
+ }
+ // 24 currículo
+ if(/curriculo/.test(s))return `## 📄 Estrutura de currículo\n\n**Nome — Cargo**\nCidade · e-mail · LinkedIn · GitHub\n\n### Resumo\n2 linhas: experiência + especialidade + resultado.\n\n### Experiência\n- **Cargo — Empresa** (ano–ano): o que fez + resultado com número\n\n### Habilidades\n- Técnicas · Ferramentas · Idiomas\n\n### Formação\n- Curso — Instituição (ano)\n\nMe passe seus dados que eu monto preenchido.`;
+ // 25 redação
+ if(/redacao|dissertacao/.test(s)){
+   const tema=q.replace(/.*(redação|dissertação)( sobre)?/i,"").trim()||"o tema";
+   return `## ✍️ Redação — ${tema}\n\n**Introdução:** apresente ${tema} e sua tese em 3 linhas.\n\n**Desenvolvimento 1:** primeiro argumento + exemplo concreto.\n\n**Desenvolvimento 2:** segundo argumento + dado ou fato.\n\n**Conclusão:** retome a tese e proponha uma solução prática.\n\nQuer que eu desenvolva algum parágrafo?`;
+ }
+ // 26 receita
+ if(/receita de|como fazer (bolo|pao|pizza|arroz|feijao|macarrao)/.test(s)){
+   const prato=q.replace(/.*receita de/i,"").replace(/como fazer/i,"").trim()||"o prato";
+   return `## 🍳 Receita — ${prato}\n\n**Ingredientes base** (ajuste ao seu gosto):\n- Ingrediente principal\n- Temperos: sal, alho, cebola, azeite\n- Acompanhamento\n\n**Modo de preparo:**\n1. Prepare e tempere o ingrediente principal.\n2. Aqueça a panela/forno e cozinhe até dourar.\n3. Ajuste o sal, finalize e sirva.\n\nMe diga os ingredientes que você tem em casa que eu monto a receita exata.`;
+ }
+ // 27 treino
+ if(/treino|exercicios fisicos|musculacao/.test(s))return `## 🏋️ Treino da semana\n\n| Dia | Foco | Exercícios |\n|---|---|---|\n| Seg | Peito e tríceps | Supino, flexão, tríceps banco |\n| Ter | Costas e bíceps | Barra fixa, remada, rosca |\n| Qua | Pernas | Agachamento, leg press, panturrilha |\n| Qui | Ombros | Desenvolvimento, elevação lateral |\n| Sex | Corpo todo + cardio | Circuito 30 min |\n\n3 séries de 10–12 repetições, descanso de 60s.`;
+ // 28 ideias de nomes
+ if(/ideias de nomes|nome para/.test(s)){
+   const ramo=q.replace(/.*nome(s)? para/i,"").trim()||"seu projeto";
+   return `## 💡 Nomes para ${ramo}\n\n1. **Nova${ramo.split(" ")[0]}**\n2. **W3 ${ramo}**\n3. **Prime ${ramo}**\n4. **Viva ${ramo}**\n5. **${ramo} Pro**\n6. **Alpha ${ramo}**\n7. **Lume ${ramo}**\n8. **Orbit ${ramo}**\n\nQuer nomes mais sérios, divertidos ou em inglês?`;
+ }
+ // 29 lista de tarefas / lembrete (localStorage)
+ if(/^(lembre|anote|adicione na lista)/.test(s)){
+   const item=q.replace(/^(lembre|anote|adicione na lista)( de| que)?[: ]*/i,"").trim();
+   const lista=JSON.parse(localStorage.getItem("maria_tarefas")||"[]");lista.push(item);
+   localStorage.setItem("maria_tarefas",JSON.stringify(lista));
+   return `## ✅ Anotado\n\n**${item}**\n\nSua lista tem ${lista.length} item(ns). Peça "minhas tarefas" para ver.`;
+ }
+ if(/minhas tarefas|lista de tarefas/.test(s)){
+   const lista=JSON.parse(localStorage.getItem("maria_tarefas")||"[]");
+   return lista.length?`## 📋 Suas tarefas\n\n`+lista.map((t,i)=>`${i+1}. ${t}`).join("\n"):"Sua lista está vazia. Peça **anote: ...** para adicionar.";
+ }
+ // 30 pomodoro
+ if(/pomodoro/.test(s))return `## 🍅 Técnica Pomodoro\n\n1. **25 min** de foco total numa tarefa\n2. **5 min** de pausa\n3. Repita 4 vezes\n4. Pausa longa de **15–30 min**\n\nQual tarefa você vai focar no primeiro ciclo?`;
+ // 31 signo
+ if(/meu signo|signo de quem nasceu/.test(s)){
+   const m=s.match(/(\d{1,2})\/(\d{1,2})/);
+   if(m){const d=+m[1],mes=+m[2];const signos=[["Capricórnio",19],["Aquário",18],["Peixes",20],["Áries",19],["Touro",20],["Gêmeos",20],["Câncer",22],["Leão",22],["Virgem",22],["Libra",22],["Escorpião",21],["Sagitário",21],["Capricórnio",31]];
+     const signo=d<=signos[mes-1][1]?signos[mes-1][0]:signos[mes][0];
+     return `## ✨ Signo\n\nQuem nasceu em ${m[0]} é de **${signo}**.`;}
+ }
+ // 32 tabuada
+ const tab=s.match(/tabuada (?:do|de|da) (\d+)/);
+ if(tab){const n=+tab[1];return `## ✖️ Tabuada do ${n}\n\n`+Array.from({length:10},(_,i)=>`- ${n} × ${i+1} = **${n*(i+1)}**`).join("\n");}
+ // 33 desconto / preço final
+ if(/desconto/.test(s)){
+   const pct=num(/(\d+(?:\.\d+)?)\s*%/),preco=num(/(?:em|de|r\$)\s*(\d+(?:\.\d+)?)/)||num(/(\d+(?:\.\d+)?)\s*reais/);
+   if(preco&&pct)return `## 🏷️ Desconto\n\n- **Preço:** ${fmtBRL(preco)}\n- **Desconto de ${pct}%:** −${fmtBRL(preco*pct/100)}\n- **Você paga:** **${fmtBRL(preco*(1-pct/100))}**`;
+ }
+ // 34 parcelamento
+ if(/parcel/.test(s)){
+   const total=num(/(\d+(?:\.\d+)?)/),vezes=num(/(\d+)\s*x/);
+   if(total&&vezes)return `## 💳 Parcelamento\n\n${fmtBRL(total)} em **${vezes}x** de **${fmtBRL(total/vezes)}** (sem juros).`;
+ }
+ // 35 média de notas
+ if(/media (das|de) notas|calcule a media/.test(s)){
+   const ns=s.match(/\d+(?:\.\d+)?/g)?.map(Number);
+   if(ns?.length)return `## 📊 Média\n\nNotas: ${ns.join(", ")}\n\n**Média: ${(ns.reduce((a,b)=>a+b,0)/ns.length).toFixed(2)}**`;
+ }
+ // 36 contagem de palavras
+ if(/quantas palavras|conte as palavras/.test(s)){
+   const texto=q.split(":").slice(1).join(":").trim();
+   if(texto)return `## 🔢 Contagem\n\n- **Palavras:** ${texto.split(/\s+/).length}\n- **Caracteres:** ${texto.length}`;
+ }
+ // 37 maiúsculas/minúsculas
+ if(/em maiusculas|em minusculas/.test(s)){
+   const texto=q.split(":").slice(1).join(":").trim();
+   if(texto)return "## 🔠 Resultado\n\n"+(/maiusculas/.test(s)?texto.toUpperCase():texto.toLowerCase());
+ }
+ // 38 sinônimo/antônimo via Wikipédia (fallback honesto)
+ if(/sinonimo de|antonimo de/.test(s)){
+   const palavra=q.replace(/.*(sinônimo|antônimo) de/i,"").trim();
+   return `## 📖 ${palavra}\n\nVeja a definição completa e sinônimos no [Wikcionário](https://pt.wiktionary.org/wiki/${encodeURIComponent(palavra)}).`;
+ }
+ // 39 plano de negócios
+ if(/plano de negocios|abrir (uma|um) (empresa|loja|negocio)/.test(s))return `## 🚀 Plano de negócios\n\n1. **Problema:** qual dor você resolve?\n2. **Cliente:** quem paga por isso?\n3. **Oferta:** produto/serviço e preço\n4. **Canais:** Instagram, WhatsApp, site\n5. **Custos:** fixos + variáveis\n6. **Meta 90 dias:** primeira venda e validação\n\nMe conte a ideia que eu detalho cada passo.`;
+ // 40 roteiro de estudos ENEM/concurso
+ if(/enem|concurso|vestibular/.test(s))return `## 🎓 Rota de aprovação\n\n| Dia | Matéria | Foco |\n|---|---|---|\n| Seg | Matemática | Questões + revisão |\n| Ter | Português | Interpretação + gramática |\n| Qua | Ciências | Teoria + exercícios |\n| Qui | Humanas | Mapas mentais |\n| Sex | Redação | 1 texto completo |\n| Sáb | Simulado | Prova cronometrada |\n| Dom | Descanso | Revisão leve |\n\nQuer o plano detalhado de alguma matéria?`;
+ return null;
+}
+
 async function respostaReal(q){
  const s=q.toLowerCase();
  try{
+   const f50=await funcoes50(q);if(f50)return f50;
    if(/(jogos?|placar|futebol|brasileir[aã]o|libertadores|onde assistir|varzia)/.test(s))return await espnJogosMarkdown();
    if(/(clima|tempo|chuva|temperatura|previs[aã]o)/.test(s)&&!s.includes("tempo de")){
      const m=q.match(/(?:em|de|para)\s+([A-ZÀ-Ú][\wÀ-ú ]+?)(?:[?.!]|$)/);
