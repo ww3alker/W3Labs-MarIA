@@ -650,6 +650,21 @@ select{background:var(--gpt-composer);color:var(--gpt-txt);border:1px solid var(
 .img-acoes button{padding:8px 16px;border:1px solid var(--gpt-line);border-radius:999px;background:transparent;color:var(--gpt-txt);cursor:pointer;font-size:14px}
 .img-acoes button:hover{background:var(--gpt-hover)}
 @media(max-width:640px){.areas-grid{grid-template-columns:1fr 1fr}}
+
+/* imagens 100% dedicada */
+.imagens2{max-width:980px;margin:0 auto;padding:28px 18px 60px}
+.img-prompt{display:flex;gap:10px;max-width:720px;margin:0 auto 16px;background:var(--gpt-composer);border-radius:999px;padding:6px 6px 6px 22px;align-items:center}
+.img-prompt input{flex:1;background:none;border:0;outline:0;color:var(--gpt-txt);font-size:16px;min-width:0}
+.img-prompt button{background:#d97757;color:#fff;border:0;border-radius:999px;padding:12px 26px;font-size:15px;font-weight:600;cursor:pointer}
+.img-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:12px}
+.img-chips button{padding:8px 16px;border:1px solid var(--gpt-line);border-radius:999px;background:transparent;color:var(--gpt-txt);cursor:pointer;font-size:14px}
+.img-chips button.on{background:var(--gpt-txt);color:var(--gpt-bg)}
+.img-galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:22px}
+.img-card{background:var(--gpt-side);border:1px solid var(--gpt-line);border-radius:18px;overflow:hidden}
+.img-card img{width:100%;display:block;aspect-ratio:1;object-fit:cover;background:var(--gpt-hover)}
+.img-card p{margin:10px 14px 4px;color:var(--gpt-txt);font-size:14px}
+.img-card .img-acoes{margin:8px 14px 14px}
+@media(max-width:640px){.img-galeria{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -1151,6 +1166,24 @@ select{background:var(--gpt-composer);color:var(--gpt-txt);border:1px solid var(
     </div></div></section>
 
     <!-- CONFIGURAÇÕES -->
+    <section class="view" id="view-imagens"><div class="scroll"><div class="screen imagens2">
+      <div class="estudos-hero"><h2>✡ Imagens</h2><p>Nano Banana 🍌 · descreva, gere, edite e baixe</p></div>
+      <div class="img-prompt"><input id="imgPrompt" placeholder="Descreva a imagem que você quer criar…">
+        <button id="imgGerar">Gerar</button></div>
+      <div class="img-chips" id="imgEstilos">
+        <button data-estilo="" class="on">Livre</button><button data-estilo="realista, fotografia">Realista</button>
+        <button data-estilo="desenho animado">Desenho</button><button data-estilo="anime">Anime</button>
+        <button data-estilo="3D render">3D</button><button data-estilo="arte digital">Arte digital</button>
+        <button data-estilo="aquarela">Aquarela</button><button data-estilo="pixel art">Pixel art</button>
+      </div>
+      <div class="img-chips" id="imgFormatos">
+        <button data-formato="1024x1024" class="on">Quadrado 1:1</button>
+        <button data-formato="1080x1920">Vertical 9:16</button>
+        <button data-formato="1920x1080">Horizontal 16:9</button>
+      </div>
+      <div id="imgGaleria" class="img-galeria"></div>
+    </div></div></section>
+
     <section class="view" id="view-settings"><div class="scroll"><div class="screen">
       <div class="screen-head"><span class="eyebrow">Preferências</span><h2>Configurações</h2>
       <p>Conta, aparência e status das integrações do servidor.</p></div>
@@ -1561,7 +1594,7 @@ $("#railSearch").onclick=()=>{const b=$("#railSearchBox");b.classList.toggle("hi
 
 $("#railProfile").onclick=()=>abrirPainel("Perfil","#railProfileBox");
 $("#railPanelClose").onclick=fecharPainel;
-$("#railImage").onclick=()=>{fecharPainel();mudarView("chat");input.value="Crie uma imagem de ";syncComposer();input.focus()};
+$("#railImage").onclick=()=>{mudarView("imagens");$("#imgPrompt").focus()};
 $("#railSearchInput").addEventListener("input",e=>{
   const q=e.target.value.toLowerCase();
   $$("#convList .conv").forEach(c=>c.style.display=c.textContent.toLowerCase().includes(q)?"":"none");
@@ -1775,6 +1808,43 @@ document.addEventListener("click",async e=>{
    toast("Imagem baixada ✡")}catch{window.open(baixar.dataset.imgBaixar,"_blank")}return}
  const editar=e.target.closest("[data-img-editar]");
  if(editar){input.value="Edite esta imagem ("+editar.dataset.imgEditar+"): ";input.focus();syncComposer();return}
+});
+
+
+/* Imagens dedicada: gerar, editar, baixar, galeria salva */
+let imgEstilo="",imgFormato="1024x1024";
+const galeria=JSON.parse(localStorage.getItem("maria_galeria")||"[]");
+function renderGaleria(){
+ $("#imgGaleria").innerHTML=galeria.map((g,i)=>`<div class="img-card">
+   <img src="${g.url}" alt="${g.tema}" loading="lazy"><p>${g.tema}</p>
+   <span class="img-acoes"><button data-img-baixar="${g.url}">⬇ Baixar</button>
+   <button data-img-editar2="${i}">✏️ Editar</button>
+   <button data-img-excluir="${i}">🗑</button></span></div>`).join("");
+}
+renderGaleria();
+$("#imgEstilos").onclick=e=>{const b=e.target.closest("[data-estilo]");if(!b)return;
+ imgEstilo=b.dataset.estilo;$$("#imgEstilos button").forEach(x=>x.classList.toggle("on",x===b))};
+$("#imgFormatos").onclick=e=>{const b=e.target.closest("[data-formato]");if(!b)return;
+ imgFormato=b.dataset.formato;$$("#imgFormatos button").forEach(x=>x.classList.toggle("on",x===b))};
+function gerarImagemDedicada(){
+ const tema=$("#imgPrompt").value.trim();if(!tema){toast("Descreva a imagem primeiro ✡");return}
+ const [w,hh]=imgFormato.split("x");
+ const url="https://image.pollinations.ai/prompt/"+
+   encodeURIComponent(tema+(imgEstilo?", "+imgEstilo:"")+", alta qualidade, detalhado")+
+   `?width=${w}&height=${hh}&nologo=true&seed=${Date.now()%100000}`;
+ galeria.unshift({tema,url});localStorage.setItem("maria_galeria",JSON.stringify(galeria.slice(0,60)));
+ renderGaleria();toast("Gerando com Nano Banana 🍌");
+}
+$("#imgGerar").onclick=gerarImagemDedicada;
+$("#imgPrompt").addEventListener("keydown",e=>{if(e.key==="Enter")gerarImagemDedicada()});
+document.addEventListener("click",e=>{
+ const ed=e.target.closest("[data-img-editar2]");
+ if(ed){const g=galeria[+ed.dataset.imgEditar2];
+   $("#imgPrompt").value=g.tema+", ";$("#imgPrompt").focus();
+   toast("Edite a descrição e gere de novo ✡");return}
+ const ex=e.target.closest("[data-img-excluir]");
+ if(ex){galeria.splice(+ex.dataset.imgExcluir,1);
+   localStorage.setItem("maria_galeria",JSON.stringify(galeria));renderGaleria();return}
 });
 
 /* anexos */
