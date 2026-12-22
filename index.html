@@ -952,13 +952,6 @@ main{padding:14px 16px 14px 6px}
         <button class="estudo-card" data-study-ask="Crie 10 cartões de estudo (flashcards) em tabela Markdown, frente e verso, sobre o tema que eu indicar a seguir: ">
           <span class="estudo-art art-cartoes"></span><b>Criar cartões de estudo</b></button>
       </div>
-      <div class="notebooks-head"><h3>Seus notebooks de estudo</h3>
-        <button class="novo-notebook" id="novoNotebook">+ Novo notebook</button></div>
-      <div class="novo-notebook-form hidden" id="novoNotebookForm">
-        <input id="notebookTitulo" placeholder="Nome do notebook (ex.: Simulados de Concurso Público)">
-        <button class="btn" id="criarNotebook">Criar</button>
-      </div>
-      <div id="notebooksList"></div>
       <label class="searchbar glass" style="margin-top:26px"><svg class="mi" viewBox="0 -960 960 960" aria-hidden="true"><path d="M380-320q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l224 224q11 11 11 28t-11 28q-11 11-28 11t-28-11L532-372q-30 24-69 38t-83 14Zm0-80q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/></svg>
         <input id="studySearch" placeholder="Buscar matéria…"><span class="badge" id="studyTotal"></span></label>
       <div id="studyAreas"></div>
@@ -1525,37 +1518,6 @@ function renderFeed(){
 }
 $("#feed").onclick=e=>{const b=e.target.closest("[data-copy]");if(b){navigator.clipboard?.writeText(b.dataset.copy);toast("Resposta copiada ✦")}};
 
-
-/* notebooks de estudo */
-function notebooks(){try{return JSON.parse(localStorage.getItem("maria_notebooks")||"[]")}catch{return[]}}
-function renderNotebooks(){
-  const lista=notebooks(),box=$("#notebooksList");if(!box)return;
-  box.innerHTML=lista.length?lista.map((n,i)=>`<button class="notebook" data-notebook="${i}">
-    <b>📘 ${esc(n.titulo)}</b><small>Continuar aprendendo</small>
-    <span>${esc(n.ultimo||"Começar agora")}<span aria-hidden="true">↩</span></span></button>`).join("")
-   :`<button class="notebook" data-notebook="-1"><b>📘 Simulados de Concurso Público (Banco do Brasil, Caixa Econômica Federal e Polícia…)</b>
-     <small>Continuar aprendendo</small><span>Eletromagnetismo<span aria-hidden="true">↩</span></span></button>`;
-}
-renderNotebooks();
-$("#novoNotebook").onclick=()=>{$("#novoNotebookForm").classList.toggle("hidden");$("#notebookTitulo").focus()};
-$("#criarNotebook").onclick=()=>{
-  const t=$("#notebookTitulo").value.trim();if(!t)return;
-  const lista=notebooks();lista.unshift({titulo:t,ultimo:"Começar agora"});
-  localStorage.setItem("maria_notebooks",JSON.stringify(lista));
-  $("#notebookTitulo").value="";$("#novoNotebookForm").classList.add("hidden");renderNotebooks();
-  toast("Notebook criado 📘");
-};
-document.addEventListener("click",e=>{
-  const card=e.target.closest("[data-study-ask]");
-  if(card){mudarView("chat");input.value=card.dataset.studyAsk;syncComposer();input.focus();return}
-  const nb=e.target.closest("[data-notebook]");
-  if(nb){
-    const lista=notebooks(),item=lista[+nb.dataset.notebook];
-    const titulo=item?item.titulo:"Simulados de Concurso Público (Banco do Brasil, Caixa Econômica Federal e Polícia)";
-    mudarView("chat");
-    enviarMensagem(`Continue meu notebook de estudos "${titulo}": retome de onde parei, resuma o último tópico e me passe o próximo passo com exercícios.`);
-  }
-});
 
 /* anexos */
 $("#attachFiles").onclick=()=>{closeMenus();$("#fileInput").click()};
