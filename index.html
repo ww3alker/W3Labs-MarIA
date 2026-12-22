@@ -2345,37 +2345,6 @@ async function carregarJogos(i){
  }).join(""):'<p style="color:var(--mut)">Nenhum jogo nesta rodada agora.</p>';
 }
 $("#leagueChips").onclick=e=>{const b=e.target.closest("[data-liga]");if(b)carregarJogos(+b.dataset.liga)};
-/* ============ Estudos ============ */
-const TOTAL=MATERIAS.reduce((a,g)=>a+g.itens.length,0);
-function renderEstudos(termo=""){
- let visiveis=0;
- $("#studyAreas").innerHTML=MATERIAS.map(g=>{
-   const itens=g.itens.filter(i=>i.toLowerCase().includes(termo.toLowerCase()));
-   visiveis+=itens.length;
-   if(!itens.length)return"";
-   return `<div class="area"><h3>${icon(g.icon)}${g.area} · ${itens.length}</h3>
-     <div class="subjects">${itens.map(i=>`<button class="subject glass" data-study="${esc(i)}">${esc(i)}</button>`).join("")}</div></div>`;
- }).join("");
- $("#studyTotal").textContent=termo?`${visiveis} de ${TOTAL} matérias`:`${TOTAL} matérias`;
- $("#studyEmpty").classList.toggle("hidden",visiveis>0);
- 
-}
-renderEstudos();
-$("#studySearch").oninput=e=>renderEstudos(e.target.value);
-$("#studyAreas").onclick=e=>{
- const b=e.target.closest("[data-study]");if(!b)return;
- if(b.dataset.study==="Música"){mudarView("chat");enviarMensagem("Monte uma aula de música para iniciante: cifra, acordes e ritmo. Pergunte a música que quero aprender.");return}
- mudarView("chat");
- enviarMensagem(`Quero estudar ${b.dataset.study}. Monte um plano com objetivos, tópicos essenciais em ordem de aprendizado, uma trilha de 7 dias, 3 exercícios com gabarito e como acompanhar meu progresso.`);
-};
-const PLAN=[["Revisar Matemática — equações","25 min"],["Ler um capítulo de História","20 min"],["Treinar Inglês — 10 palavras novas","15 min"],["Escrever um parágrafo de redação","20 min"]];
-$("#studyPlan").innerHTML=PLAN.map((p,i)=>`<div class="row" data-plan="${i}" style="cursor:pointer">
- <span class="ric">${icon("check")}</span><span class="grow">${p[0]}</span><small>${p[1]}</small></div>`).join("");
-$$("#studyPlan [data-plan]").forEach((el,i)=>{
- if(localStorage.getItem("maria_plan_"+i)==="1")el.style.opacity=".55";
- el.onclick=()=>{const done=el.style.opacity!=="0.55";el.style.opacity=done?".55":"";localStorage.setItem("maria_plan_"+i,done?"1":"0");if(done)toast("Muito bem! Tarefa concluída ✡")};
-});
-
 /* ============ Voz (Gemini Live) ============ */
 let voz={timer:null,seg:0,rec:null,mudo:false};
 async function abrirVoz(){
