@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Nossa Senhora Aparecida em vetor, avatar oficial da MarIA">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="75%">
+      <stop offset="0%" stop-color="#2b4bb3"/><stop offset="45%" stop-color="#16265e"/><stop offset="100%" stop-color="#0a0f26"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="42%" r="50%">
+      <stop offset="0%" stop-color="#ffe9a8" stop-opacity=".95"/><stop offset="55%" stop-color="#f5c95c" stop-opacity=".35"/><stop offset="100%" stop-color="#f5c95c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mantle" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1d6fb8"/><stop offset="55%" stop-color="#0f4d8f"/><stop offset="100%" stop-color="#0a3568"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffe9a8"/><stop offset="55%" stop-color="#e3b64f"/><stop offset="100%" stop-color="#b9822e"/>
+    </linearGradient>
+    <linearGradient id="dress" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7e3c2"/><stop offset="100%" stop-color="#d9a878"/>
+    </linearGradient>
+    <path id="star" d="M0-9 L2.2-2.2 9 0 2.2 2.2 0 9 -2.2 2.2 -9 0 -2.2-2.2 Z"/>
+  </defs>
+
+  <circle cx="256" cy="256" r="256" fill="url(#bg)"/>
+  <circle cx="256" cy="215" r="185" fill="url(#glow)"/>
+
+  <!-- halo de estrelas -->
+  <g fill="url(#gold)">
+    <use href="#star" transform="translate(256 58)"/><use href="#star" transform="translate(196 70) scale(.8)"/>
+    <use href="#star" transform="translate(316 70) scale(.8)"/><use href="#star" transform="translate(150 102) scale(.75)"/>
+    <use href="#star" transform="translate(362 102) scale(.75)"/><use href="#star" transform="translate(122 150) scale(.65)"/>
+    <use href="#star" transform="translate(390 150) scale(.65)"/><use href="#star" transform="translate(112 205) scale(.55)"/>
+    <use href="#star" transform="translate(400 205) scale(.55)"/>
+  </g>
+
+  <!-- manto azul -->
+  <path d="M256 108 C196 132 168 210 148 300 C132 372 118 430 106 468 Q256 502 406 468 C394 430 380 372 364 300 C344 210 316 132 256 108 Z"
+        fill="url(#mantle)" stroke="url(#gold)" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- vestido -->
+  <path d="M256 205 C232 250 224 350 218 462 Q256 474 294 462 C288 350 280 250 256 205 Z" fill="url(#dress)"/>
+  <path d="M256 205 C232 250 224 350 218 462 M256 205 C280 250 288 350 294 462" fill="none" stroke="url(#gold)" stroke-width="5"/>
+
+  <!-- estrelas do manto -->
+  <g fill="#f2cd72">
+    <use href="#star" transform="translate(178 270) scale(.8)"/><use href="#star" transform="translate(162 340) scale(.7)"/>
+    <use href="#star" transform="translate(188 405) scale(.75)"/><use href="#star" transform="translate(334 270) scale(.8)"/>
+    <use href="#star" transform="translate(350 340) scale(.7)"/><use href="#star" transform="translate(324 405) scale(.75)"/>
+    <circle cx="196" cy="315" r="4"/><circle cx="316" cy="315" r="4"/>
+    <circle cx="172" cy="440" r="4"/><circle cx="340" cy="440" r="4"/>
+  </g>
+
+  <!-- cabelo e rosto -->
+  <ellipse cx="256" cy="176" rx="44" ry="56" fill="#241611"/>
+  <ellipse cx="256" cy="182" rx="35" ry="44" fill="#6b4230"/>
+  <path d="M221 172 C224 140 288 140 291 172 C278 152 234 152 221 172 Z" fill="#241611"/>
+  <path d="M232 180 Q240 186 248 180 M264 180 Q272 186 280 180" fill="none" stroke="#2b1a12" stroke-width="4" stroke-linecap="round"/>
+  <path d="M256 186 L252 200 Q256 204 260 200" fill="none" stroke="#4a2b1e" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M244 214 Q256 220 268 214" fill="none" stroke="#7c3f36" stroke-width="4.5" stroke-linecap="round"/>
+  <ellipse cx="232" cy="202" rx="7" ry="4.5" fill="#8a5741" opacity=".55"/>
+  <ellipse cx="280" cy="202" rx="7" ry="4.5" fill="#8a5741" opacity=".55"/>
+
+
+  <!-- coroa -->
+  <g fill="url(#gold)" stroke="#9a6d24" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M214 116 L206 66 L238 92 L256 52 L274 92 L306 66 L298 116 Q256 128 214 116 Z"/>
+    <circle cx="206" cy="62" r="8"/><circle cx="256" cy="46" r="9"/><circle cx="306" cy="62" r="8"/>
+  </g>
+  <path d="M256 18 v22 M245 28 h22" stroke="url(#gold)" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="256" cy="104" r="6" fill="#b83a3a"/><circle cx="228" cy="106" r="4.5" fill="#2b6cb0"/><circle cx="284" cy="106" r="4.5" fill="#2b6cb0"/>
+
+  <!-- mãos em oração -->
+  <path d="M256 238 C244 258 240 282 244 306 L256 318 L268 306 C272 282 268 258 256 238 Z" fill="#7a4a34" stroke="#4a2b1e" stroke-width="3"/>
+  <path d="M256 242 V314" stroke="#4a2b1e" stroke-width="3" stroke-linecap="round"/>
+  <path d="M228 300 Q244 314 256 318 Q268 314 284 300 L292 330 Q256 348 220 330 Z" fill="#f7e3c2"/>
+
+  <!-- rosário -->
+  <g fill="#3a2418">
+    <circle cx="256" cy="330" r="5"/><circle cx="256" cy="348" r="5"/><circle cx="256" cy="366" r="5"/>
+    <circle cx="256" cy="384" r="5"/><circle cx="256" cy="402" r="5"/>
+  </g>
+  <path d="M256 414 v34 M242 428 h28" stroke="url(#gold)" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- nuvens -->
+  <g fill="#eef3ff" opacity=".92">
+    <ellipse cx="150" cy="478" rx="78" ry="30"/><ellipse cx="256" cy="490" rx="96" ry="32"/><ellipse cx="362" cy="478" rx="78" ry="30"/>
+  </g>
+</svg>
