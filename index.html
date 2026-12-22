@@ -1668,16 +1668,30 @@ $("#sendBtn").onclick=()=>enviarMensagem();
 $("#stopBtn").onclick=()=>{estado.abort?.abort()};
 
 function respostaLocal(q){
- const s=q.toLowerCase();
- if(/^(oi|olá|ola|bom dia|boa tarde|boa noite)\b/.test(s))return "Olá! Que bom você aqui. 💙\n\nEu sou a **MarIA**, criada em homenagem a Loivy Maria Oldoni Walker. Por onde começamos hoje?";
- if(s.includes("quem é você")||s.includes("seu nome"))return "Eu sou a **MarIA**, a nova IA da W3 Labs. ✦\n\nMeu nome é uma homenagem a **Loivy Maria Oldoni Walker** e meu avatar oficial é Nossa Senhora Aparecida em vetor — fé, cuidado e acolhimento em cada conversa.";
- if(s.includes("loivy")||s.includes("homenagem")||s.includes("mãe"))return "**Loivy Maria Oldoni Walker** é a homenageada que dá nome e alma à MarIA. 💙\n\nCada resposta minha carrega esse cuidado: acolher, orientar e ajudar — como só uma mãe sabe fazer.";
- if(s.includes("oração")||s.includes("rezar")||s.includes("aparecida"))return "Com fé e respeito, uma oração para você:\n\n> Nossa Senhora Aparecida, mãe querida, acolhei nosso coração, iluminai nossos caminhos e guardai nossa família sob vosso manto azul. Amém. 🙏💙";
- if(s.includes("estudar")||s.includes("plano"))return "Vamos estudar juntos! 📚✦\n\n**Plano de estudo**\n- Objetivos claros para a semana\n- Tópicos essenciais em ordem de aprendizado\n- Trilha de 7 dias, um passo por dia\n- 3 exercícios com gabarito para fixar\n\nMe diga seu nível — fundamental, médio, técnico ou superior — que eu detalho a trilha para você.";
- if(s.includes("obrigado")||s.includes("valeu"))return "Por nada! Estou aqui para você, sempre que precisar. 💙";
- return `Não consegui responder **“${q}”** só com o que tenho aqui no modo local.
-
-Me dê um detalhe a mais — o tema, a matéria ou o que você quer como resultado — que eu respondo direto ao ponto, sem enrolação.`;
+ const s=q.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
+ const nome=(estado.usuario?.nome||"").split(" ")[0];
+ if(/^(oi|ola|e ai|opa|hey|bom dia|boa tarde|boa noite)([!., ]|$)/.test(s))
+   return `Olá${nome?", "+nome:""}! Que bom você aqui. 💙\n\nPor onde começamos hoje?`;
+ if(/(tudo bem|como voce esta|como vai|como esta)/.test(s))
+   return "Estou bem, obrigada por perguntar! 💙 E você, como está? Me conta o que você quer fazer hoje que eu ajudo.";
+ if(/(quem e voce|seu nome|o que voce e)/.test(s))
+   return "Eu sou a **MarIA**, a IA da W3 Labs. ✦\n\nMeu nome é uma homenagem a **Loivy Maria Oldoni Walker** e meu avatar oficial é Nossa Senhora Aparecida em vetor — fé, cuidado e acolhimento em cada conversa.";
+ if(/(quem (te )?criou|quem fez voce|seu criador)/.test(s))
+   return "Fui criada pelo **W3** (Willyan Wilson Walker), da **W3 Labs**, em homenagem à mãe dele, **Loivy Maria Oldoni Walker**. 💙";
+ if(s.includes("loivy")||s.includes("homenagem")||/(sua mae|mae do w3)/.test(s))
+   return "**Loivy Maria Oldoni Walker** é a homenageada que dá nome e alma à MarIA. 💙\n\nCada resposta minha carrega esse cuidado: acolher, orientar e ajudar — como só uma mãe sabe fazer.";
+ if(/(oracao|rezar|aparecida)/.test(s))
+   return "Com fé e respeito, uma oração para você:\n\n> Nossa Senhora Aparecida, mãe querida, acolhei nosso coração, iluminai nossos caminhos e guardai nossa família sob vosso manto azul. Amém. 🙏💙";
+ if(/(obrigad|valeu|agradeco)/.test(s))return "Por nada! Estou aqui para você, sempre que precisar. 💙";
+ if(/^(tchau|ate logo|ate mais|fui)([!., ]|$)/.test(s))return "Até logo! Foi bom conversar com você. 💙 Quando voltar, estou aqui.";
+ if(/^(sim|claro|pode|quero|isso)([!., ]|$)/.test(s))return "Perfeito! Me diz só o próximo passo que eu continuo daqui. ✦";
+ if(/^(nao|agora nao|depois)([!., ]|$)/.test(s))return "Sem problema. Quando quiser retomar, é só chamar. 💙";
+ if(/(piada|me faz rir)/.test(s))return "Por que o livro de matemática se suicidou?\n\nPorque tinha muitos problemas. 😄";
+ if(/(ajuda|o que voce faz|o que voce sabe|suas funcoes)/.test(s))
+   return "Posso te ajudar com bastante coisa, por exemplo:\n\n- ⚽ **Jogos de hoje** com placar e onde assistir\n- 🌦️ **Clima** de qualquer cidade\n- 🧮 **Cálculos** e juros compostos\n- 💻 **Código** em JavaScript, Python e HTML\n- 📚 **Estudos**: planos, quizzes e flashcards\n- 🔎 **Pesquisa** de pessoas, lugares e conceitos\n\nÉ só pedir do seu jeito.";
+ if(/(estudar|plano de estudo)/.test(s))
+   return "Vamos estudar juntos! 📚 Me diga a **matéria** e seu nível — fundamental, médio, técnico ou superior — que eu monto a trilha completa para você.";
+ return `Entendi. Sobre **“${q}”**, me conta um pouco mais do que você quer — uma explicação, um resumo, um passo a passo? — que eu respondo direto ao ponto.`;
 }
 /* ============ motor local real: ESPN, Open-Meteo, Wikipédia, cálculo, código e estudos — tudo em Markdown ============ */
 const fmtBRL=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
