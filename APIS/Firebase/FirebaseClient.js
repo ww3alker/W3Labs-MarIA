@@ -22,7 +22,14 @@ import {
   writeBatch
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-const env = (typeof import.meta !== "undefined" && import.meta.env) || {};
+const env = { ...((typeof import.meta !== "undefined" && import.meta.env) || {}) };
+// Sem build (Vercel estático), a config vem do servidor: /api/firebase-config
+if (!env.VITE_FIREBASE_API_KEY) {
+  try {
+    const r = await fetch("/api/firebase-config");
+    if (r.ok) Object.assign(env, await r.json());
+  } catch {}
+}
 
 const firebaseConfig = {
   apiKey: env.VITE_FIREBASE_API_KEY,
@@ -43,7 +50,7 @@ function validarAmbiente() {
   const ausentes = obrigatorias.filter((chave) => !env[chave]);
   if (ausentes.length > 0) {
     console.warn(
-      `[W3Labs WillIAn • .env] Variáveis Firebase ausentes no ambiente atual: ${ausentes.join(", ")}. Verifique o arquivo .env na raiz.`
+      `[MarIA • Firebase] Variáveis ausentes: ${ausentes.join(", ")}. Cadastre nas Environment Variables da Vercel e faça Redeploy.`
     );
   }
 }
