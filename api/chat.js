@@ -63,5 +63,29 @@ export default async function handler(req) {
       ultimoErro = modelo + ": " + e.message;
     }
   }
-  return new Response(JSON.stringify({ erro: "Todos os modelos gratuitos falharam (" + ultimoErro + "). Verifique a chave VITE_UNOROUTER_API_KEY e a cota na UnoRouter." }), { status: 502 });
+  // Reserva: Gemini direto (chave do Google AI Studio nas variáveis)
+  const chaveGemini = process.env.GEMINI_API_KEY || process.env.VITE_GEMINI_LIVE_API_KEY;
+  if (chaveGemini) {
+    for (const modelo of ["gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.0-flash"]) {
+      try {
+        const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "x-goog-api-key": chaveGemini },
+          body: JSON.stringify({
+            contents: mensagens.filter((m) => m.role !== "system")
+              .map((m) => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] })),
+            ...(systemInstruction ? { systemInstruction: { parts: [{ text: systemInstruction }] } } : {}),
+          }),
+        });
+        const d = await r.json().catch(() => ({}));
+        const texto = d.candidates?.[0]?.content?.parts?.map((x) => x.text || "").join("") || "";
+        if (r.ok && texto) {
+          return new Response(`data: ${JSON.stringify({ delta: texto })}\n\ndata: [DONE]\n\n`,
+            { headers: { "Content-Type": "text/event-stream", "X-Modelo-Usado": modelo } });
+        }
+        ultimoErro += " · " + modelo + " respondeu " + r.status;
+      } catch (e) { ultimoErro += " · " + modelo + ": " + e.message; }
+    }
+  }
+  return new Response(JSON.stringify({ erro: "Modelos sem cota agora (" + ultimoErro + "). A cota gratuita da UnoRouter renova sozinha; ou cadastre uma chave válida do Google AI Studio em GEMINI_API_KEY na Vercel." }), { status: 502 });
 }
