@@ -459,6 +459,19 @@ main{padding:14px 16px 14px 6px}
  .estudos-cards{grid-template-columns:1fr 1fr}
  .estudo-art{height:118px}
 }
+
+/* interface o mais limpa possível */
+.topbar{justify-content:flex-end}
+.topbar h2,.topbar .status{display:none}
+.hero p{display:none}
+.server{display:none}
+#view-sports .screen-head,#view-sports .kpis,#view-sports .card h3,#sportsSuggest{display:none}
+#view-sports .screen{max-width:820px;padding-top:26px}
+#view-estudos .searchbar,#studyAreas,#studyEmpty,#view-estudos .card{display:none}
+#view-settings .screen-head p,#view-settings .screen-head .eyebrow{display:none}
+#view-settings .screen{max-width:720px}
+.card{box-shadow:none}
+.row small{display:none}
 </style>
 </head>
 <body>
@@ -929,10 +942,7 @@ main{padding:14px 16px 14px 6px}
       <div class="card glass"><h3><span class="logo-chip wide"><svg class="logo" aria-hidden="true" viewBox="0 0 554 137" xmlns="http://www.w3.org/2000/svg" fill="#CC0000"><path d="M181.064.348c-20.608-.027-34.256 10.836-36.176 27.079a1600.065 1600.065 0 0 1-1.384 11.257H411.64s.504-3.957.896-7.133C414.552 15.188 407.6.35 382.312.35v.002S191.928.36 181.064.348zM17.424.353l-4.706 38.331h121.6l4.688-38.33H17.422h.002zm408.184 0l-4.696 38.331h131.824s.16-1.386.744-5.898C556.688 7.626 540.456.353 524.784.353h-99.176zm-6.512 52.926l-10.272 83.656 45.48-.016 10.28-83.624-45.488-.018v.002zm86.4 0l-10.288 83.656 45.48-.016 10.28-83.624-45.472-.018v.002zm-494.552.012L.654 136.939h121.592l4.48-36.288-76.138-.008 1.926-15.648h76.108l3.896-31.702H10.95l-.006-.002zm130.776 0c-3.336 21.832 7.592 31.701 23.08 31.701 8.424 0 61.52-.024 61.52-.024l-1.92 15.672-88.488.008-4.456 36.288s96.336.032 100.24 0c3.224-.232 25.76-.848 33.432-19.28 2.488-5.984 4.688-27.44 5.304-31.944 3.544-26.16-14.568-32.397-28.832-32.397-7.864 0-84.352-.024-99.88-.024zm141.552 0L273 136.939h45.456l6.4-51.944h57.096c16.192 0 24.896-8.706 26.512-20.397a430.97 430.97 0 0 0 1.4-11.305H283.272v-.002z" fill="#E52534"/></svg></span>Jogos e placares · ESPN</h3>
         <div class="subjects" id="leagueChips" style="margin-bottom:14px"></div>
         <div id="gamesList"><p style="color:var(--mut)">Escolha uma liga para ver os jogos.</p></div>
-      </div>
-      <div class="card glass"><h3><svg class="mi" viewBox="0 -960 960 960" aria-hidden="true"><path d="M480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm200-500 54-18 16-54q-32-48-77-82.5T574-786l-54 38v56l160 112Zm-400 0 160-112v-56l-54-38q-54 17-99 51.5T210-652l16 54 54 18Zm-42 308 46-4 30-54-58-174-56-20-40 30q0 65 18 118.5T238-272Zm242 112q26 0 51-4t49-12l28-60-26-44H378l-26 44 28 60q24 8 49 12t51 4Zm-90-200h180l56-160-146-102-144 102 54 160Zm332 88q42-50 60-103.5T800-494l-40-28-56 18-58 174 30 54 46 4Z"/></svg>Pergunte à VarzIA</h3>
-        <div class="suggest" id="sportsSuggest"></div>
-        <button class="btn" data-ask-chat="Quais são os jogos de hoje e onde assistir? Use dados atuais."><svg class="mi" viewBox="0 -960 960 960" aria-hidden="true"><path d="M480-160q-134 0-227-93t-93-227q0-134 93-227t227-93q69 0 132 28.5T720-690v-70q0-17 11.5-28.5T760-800q17 0 28.5 11.5T800-760v200q0 17-11.5 28.5T760-520H560q-17 0-28.5-11.5T520-560q0-17 11.5-28.5T560-600h128q-32-56-87.5-88T480-720q-100 0-170 70t-70 170q0 100 70 170t170 70q68 0 124.5-34.5T692-367q8-14 22.5-19.5t29.5-.5q16 5 23 21t-1 30q-41 80-117 128t-169 48Z"/></svg>Atualizar jogos de hoje</button>
+        <button class="btn" style="margin-top:16px" data-ask-chat="Quais são os jogos de hoje e onde assistir? Use dados atuais."><svg class="mi" viewBox="0 -960 960 960" aria-hidden="true"><path d="M480-160q-134 0-227-93t-93-227q0-134 93-227t227-93q69 0 132 28.5T720-690v-70q0-17 11.5-28.5T760-800q17 0 28.5 11.5T800-760v200q0 17-11.5 28.5T760-520H560q-17 0-28.5-11.5T520-560q0-17 11.5-28.5T560-600h128q-32-56-87.5-88T480-720q-100 0-170 70t-70 170q0 100 70 170t170 70q68 0 124.5-34.5T692-367q8-14 22.5-19.5t29.5-.5q16 5 23 21t-1 30q-41 80-117 128t-169 48Z"/></svg>Atualizar jogos de hoje</button>
       </div>
     </div></div></section>
 
@@ -964,7 +974,7 @@ main{padding:14px 16px 14px 6px}
       <div class="screen-head"><span class="eyebrow">Preferências</span><h2>Configurações</h2>
       <p>Conta, aparência e status das integrações do servidor.</p></div>
 
-      <div class="card glass" style="display:flex;gap:18px;align-items:center">
+      <div class="card glass" style="display:none">
         <svg style="width:84px;height:84px;border-radius:50%;border:2px solid var(--gold);background:#0a1030" role="img" aria-label="Nossa Senhora Aparecida em vetor" viewBox="0 0 512 512">
   <defs>
     <radialGradient id="bg5" cx="50%" cy="38%" r="75%">
@@ -1084,7 +1094,7 @@ main{padding:14px 16px 14px 6px}
           <button class="danger" id="logoutBtn2"><svg class="mi" viewBox="0 -960 960 960" aria-hidden="true"><path d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h240q17 0 28.5 11.5T480-800q0 17-11.5 28.5T440-760H200v560h240q17 0 28.5 11.5T480-160q0 17-11.5 28.5T440-120H200Zm487-320H400q-17 0-28.5-11.5T360-480q0-17 11.5-28.5T400-520h287l-75-75q-11-11-11-27t11-28q11-12 28-12.5t29 11.5l143 143q12 12 12 28t-12 28L669-309q-12 12-28.5 11.5T612-310q-11-12-10.5-28.5T613-366l74-74Z"/></svg>Sair da conta</button></div>
       </div>
 
-      <div class="card glass"><h3><svg class="mi" viewBox="0 -960 960 960" aria-hidden="true"><path d="M480-84q-7 0-13-1t-12-3q-135-45-215-166.5T160-516v-189q0-25 14.5-45t37.5-29l240-90q14-5 28-5t28 5l240 90q23 9 37.5 29t14.5 45v189q0 140-80 261.5T505-88q-6 2-12 3t-13 1Zm0-80q104-33 172-132t68-220v-189l-240-90-240 90v189q0 121 68 220t172 132Zm0-316Z"/></svg>Integrações e dados</h3>
+      <div class="card glass" style="display:none"><h3><svg class="mi" viewBox="0 -960 960 960" aria-hidden="true"><path d="M480-84q-7 0-13-1t-12-3q-135-45-215-166.5T160-516v-189q0-25 14.5-45t37.5-29l240-90q14-5 28-5t28 5l240 90q23 9 37.5 29t14.5 45v189q0 140-80 261.5T505-88q-6 2-12 3t-13 1Zm0-80q104-33 172-132t68-220v-189l-240-90-240 90v189q0 121 68 220t172 132Zm0-316Z"/></svg>Integrações e dados</h3>
         <div class="row"><span class="ric"><svg class="mi" viewBox="0 -960 960 960" aria-hidden="true"><path d="m438-452-58-57q-11-11-27.5-11T324-508q-11 11-11 28t11 28l86 86q12 12 28 12t28-12l170-170q12-12 11.5-28T636-592q-12-12-28.5-12.5T579-593L438-452ZM326-90l-58-98-110-24q-15-3-24-15.5t-7-27.5l11-113-75-86q-10-11-10-26t10-26l75-86-11-113q-2-15 7-27.5t24-15.5l110-24 58-98q8-13 22-17.5t28 1.5l104 44 104-44q14-6 28-1.5t22 17.5l58 98 110 24q15 3 24 15.5t7 27.5l-11 113 75 86q10 11 10 26t-10 26l-75 86 11 113q2 15-7 27.5T802-212l-110 24-58 98q-8 13-22 17.5T584-74l-104-44-104 44q-14 6-28 1.5T326-90Zm52-72 102-44 104 44 56-96 110-26-10-112 74-84-74-86 10-112-110-24-58-96-102 44-104-44-56 96-110 24 10 112-74 86 74 84-10 114 110 24 58 96Zm102-318Z"/></svg></span>
           <span class="grow">Servidor<small id="integrationsText">Verificando servidor…</small></span>
           <span class="dot" id="settingsDot"></span></div>
@@ -1806,7 +1816,7 @@ $("#envList").innerHTML=ENV_VARS.map(v=>`<div class="row" style="padding:9px 2px
 $("#apiGrid").innerHTML=APIS.map(a=>`<div class="api-item glass">${logo(a[0],a[3])}<span><b>${a[1]}</b><small>${a[2]}</small></span></div>`).join("");
 
 /* ============ VarzIA (ESPN) ============ */
-$("#sportsSuggest").innerHTML=["Quais são os jogos de hoje e onde assistir?","Quem joga esta semana na Libertadores?","Como está a tabela de classificação da liga?","Faça uma análise tática dos últimos resultados desta liga."]
+const _ss=$("#sportsSuggest");if(_ss)_ss.innerHTML=["Quais são os jogos de hoje e onde assistir?","Quem joga esta semana na Libertadores?","Como está a tabela de classificação da liga?","Faça uma análise tática dos últimos resultados desta liga."]
  .map(q=>`<button class="subject glass" data-ask-chat="${q}">${q}</button>`).join("");
 const LIGAS_ESPN=[
  ["soccer","bra.1","Brasileirão Série A"],["soccer","bra.2","Brasileirão Série B"],
