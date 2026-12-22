@@ -563,6 +563,31 @@ select{background:var(--gpt-composer);color:var(--gpt-txt);border:1px solid var(
  main{padding:0}
 }
 .msg.user>div{max-width:75%}.msg.user .body{max-width:100%}
+
+/* ============ mistura ChatGPT + Claude + Gemini ============ */
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(28px,3.6vw,38px)}
+.hero h1::before{content:"✦ ";background:linear-gradient(90deg,#4285f4,#9b72cb,#d96570);
+ -webkit-background-clip:text;background-clip:text;color:transparent;font-family:inherit}
+.composer:focus-within{border-color:transparent;
+ background:linear-gradient(var(--gpt-composer),var(--gpt-composer)) padding-box,
+ linear-gradient(90deg,#4285f4,#9b72cb,#d96570) border-box;border:1.5px solid transparent}
+.cbtn.send{background:#d97757;color:#fff}
+.suggest-chips{display:none;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:18px}
+#view-chat.home .suggest-chips{display:flex}
+.suggest-chips button{padding:9px 16px;border:1px solid var(--gpt-line);border-radius:999px;font-size:14px;color:var(--gpt-txt);background:transparent}
+.suggest-chips button:hover{background:var(--gpt-hover)}
+.disclaimer{text-align:center;font-size:12px;color:var(--gpt-mut);margin-top:10px}
+.pensando{color:var(--gpt-mut);font-size:15px}
+.pensando::first-letter{background:linear-gradient(90deg,#4285f4,#d96570);-webkit-background-clip:text;background-clip:text;color:transparent}
+#artefato{position:fixed;top:0;right:0;bottom:0;width:min(480px,94vw);background:var(--gpt-side);border-left:1px solid var(--gpt-line);
+ z-index:90;transform:translateX(105%);transition:transform .28s;display:flex;flex-direction:column;padding:16px}
+#artefato.open{transform:none;box-shadow:-24px 0 60px rgba(0,0,0,.4)}
+.artefato-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;color:var(--gpt-txt)}
+.artefato-head span{display:flex;gap:4px}
+#artefatoTexto{flex:1;min-height:180px;resize:none;background:var(--gpt-bg);color:var(--gpt-txt);border:1px solid var(--gpt-line);
+ border-radius:14px;padding:14px;font-size:15px;line-height:1.6;outline:0}
+#artefatoPreview{flex:1;overflow-y:auto;padding:16px 4px;color:var(--gpt-txt);line-height:1.65}
+.msg .body{font-size:16px}
 </style>
 </head>
 <body>
@@ -1006,7 +1031,7 @@ select{background:var(--gpt-composer);color:var(--gpt-txt);border:1px solid var(
           <button class="item" id="attachCode"><svg class="mi" viewBox="0 -960 960 960" aria-hidden="true"><path d="m193-479 155 155q11 11 11 28t-11 28q-11 11-28 11t-28-11L108-452q-6-6-8.5-13T97-480q0-8 2.5-15t8.5-13l184-184q12-12 28.5-12t28.5 12q12 12 12 28.5T349-635L193-479Zm574-2L612-636q-11-11-11-28t11-28q11-11 28-11t28 11l184 184q6 6 8.5 13t2.5 15q0 8-2.5 15t-8.5 13L668-268q-12 12-28 11.5T612-269q-12-12-12-28.5t12-28.5l155-155Z"/></svg><span class="grow">Criar código<small>Descreva e gere código no chat</small></span></button>
           <button class="item" id="attachCanvas"><svg class="mi" viewBox="0 -960 960 960" aria-hidden="true"><path d="M200-120q-17 0-28.5-11.5T160-160v-97q0-16 6-30.5t17-25.5l504-503q12-12 27-18t30-6q16 0 30.5 6t25.5 18l56 56q12 11 18 25.5t6 30.5q0 15-6 30t-18 27L353-143q-11 11-25.5 17t-30.5 6h-97Zm40-80h56l393-392-28-29-29-28-392 393v56Zm560-503-57-57 57 57Zm-139 82-29-28 57 57-28-29ZM560-120q74 0 137-37t63-103q0-32-16-55.5T702-359q-14-10-30-10t-27 12q-11 12-11 29.5t14 27.5q14 11 23 20t9 20q0 23-36.5 41.5T560-200q-17 0-28.5 11.5T520-160q0 17 11.5 28.5T560-120ZM360-720q0 14-17.5 25.5T262-654q-80 35-111 63.5T120-520q0 26 12 46t31 35q13 11 29 9.5t27-14.5q11-13 10-29t-14-27q-7-5-11-10t-4-10q0-12 18-24t76-37q88-38 117-69t29-70q0-55-44-87.5T280-840q-45 0-80.5 16T145-785q-11 13-9 29t15 26q13 11 29 9t27-13q14-14 31-20t42-6q41 0 60.5 12t19.5 28Z"/></svg><span class="grow">Canvas<small>Escrever e visualizar em markdown</small></span></button>
           <hr>
-          <button class="item" id="webToggle"><svg class="mi" viewBox="0 -960 960 960" aria-hidden="true"><path d="M480-80q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-83 31.5-155.5t86-127Q252-817 325-848.5T480-880q83 0 155.5 31.5t127 86q54.5 54.5 86 127T880-480q0 82-31.5 155t-86 127.5q-54.5 54.5-127 86T480-80Zm0-82q26-36 45-75t31-83H404q12 44 31 83t45 75Zm-104-16q-18-33-31.5-68.5T322-320H204q29 50 72.5 87t99.5 55Zm208 0q56-18 99.5-55t72.5-87H638q-9 38-22.5 73.5T584-178ZM170-400h136q-3-20-4.5-39.5T300-480q0-21 1.5-40.5T306-560H170q-5 20-7.5 39.5T160-480q0 21 2.5 40.5T170-400Zm216 0h188q3-20 4.5-39.5T580-480q0-21-1.5-40.5T574-560H386q-3 20-4.5 39.5T380-480q0 21 1.5 40.5T386-400Zm268 0h136q5-20 7.5-39.5T800-480q0-21-2.5-40.5T790-560H654q3 20 4.5 39.5T660-480q0 21-1.5 40.5T654-400Zm-16-240h118q-29-50-72.5-87T584-782q18 33 31.5 68.5T638-640Zm-234 0h152q-12-44-31-83t-45-75q-26 36-45 75t-31 83Zm-200 0h118q9-38 22.5-73.5T376-782q-56 18-99.5 55T204-640Z"/></svg><span class="grow">Pesquisa na web<small id="webState">Desligada</small></span></button>
+          <button class="item" id="webToggle"><svg class="mi" viewBox="0 -960 960 960" aria-hidden="true"><path d="M480-80q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-83 31.5-155.5t86-127Q252-817 325-848.5T480-880q83 0 155.5 31.5t127 86q54.5 54.5 86 127T880-480q0 82-31.5 155t-86 127.5q-54.5 54.5-127 86T480-80Zm0-82q26-36 45-75t31-83H404q12 44 31 83t45 75Zm-104-16q-18-33-31.5-68.5T322-320H204q29 50 72.5 87t99.5 55Zm208 0q56-18 99.5-55t72.5-87H638q-9 38-22.5 73.5T584-178ZM170-400h136q-3-20-4.5-39.5T300-480q0-21 1.5-40.5T306-560H170q-5 20-7.5 39.5T160-480q0 21 2.5 40.5T170-400Zm216 0h188q3-20 4.5-39.5T580-480q0-21-1.5-40.5T574-560H386q-3 20-4.5 39.5T380-480q0 21 1.5 40.5T386-400Zm268 0h136q5-20 7.5-39.5T800-480q0-21-2.5-40.5T790-560H654q3 20 4.5 39.5T660-480q0 21-1.5 40.5T654-400Zm-16-240h118q-29-50-72.5-87T584-782q18 33 31.5 68.5T638-640Zm-234 0h152q-12-44-31-83t-45-75q-26 36-45 75t-31 83Zm-200 0h118q9-38 22.5-73.5T376-782q-56 18-99.5 55T204-640Z"/></svg><span class="grow">Pesquisa profunda<small id="webState">Desligada</small></span></button>
           <button class="item" data-ask="Pesquise na web para mim: "><svg class="mi" viewBox="0 -960 960 960" aria-hidden="true"><path d="M80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q127 0 226.5 70T851-629q7 17 .5 34T828-572q-16 5-30.5-3T777-599q-24-60-69-106t-108-71v16q0 33-23.5 56.5T520-680h-80v80q0 17-11.5 28.5T400-560h-80v80h40q17 0 28.5 11.5T400-440v80h-40L168-552q-3 18-5.5 36t-2.5 36q0 122 80.5 213T443-162q16 2 26.5 13.5T480-120q0 17-11.5 28.5T441-82Q288-97 184-210T80-480Zm736 352L716-228q-21 12-45 20t-51 8q-75 0-127.5-52.5T440-380q0-75 52.5-127.5T620-560q75 0 127.5 52.5T800-380q0 27-8 51t-20 45l100 100q11 11 11 28t-11 28q-11 11-28 11t-28-11ZM620-280q42 0 71-29t29-71q0-42-29-71t-71-29q-42 0-71 29t-29 71q0 42 29 71t71 29Z"/></svg><span class="grow">Pesquisar na web</span></button>
           <button class="item" data-ask="Crie uma imagem de "><svg class="mi" viewBox="0 -960 960 960" aria-hidden="true"><path d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Zm0-80h560v-560H200v560Zm0 0v-560 560Zm80-80h400q12 0 18-11t-2-21L586-459q-6-8-16-8t-16 8L450-320l-74-99q-6-8-16-8t-16 8l-80 107q-8 10-2 21t18 11Z"/></svg><span class="grow">Criar imagem</span></button>
           <button class="item" data-ask="Crie um vídeo de "><svg class="mi" viewBox="0 -960 960 960" aria-hidden="true"><path d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h480q33 0 56.5 23.5T720-720v180l126-126q10-10 22-5t12 19v344q0 14-12 19t-22-5L720-420v180q0 33-23.5 56.5T640-160H160Zm0-80h480v-480H160v480Zm0 0v-480 480Z"/></svg><span class="grow">Criar vídeo</span></button>
@@ -1019,6 +1044,14 @@ select{background:var(--gpt-composer);color:var(--gpt-txt);border:1px solid var(
           <button class="cbtn send hidden" id="sendBtn" aria-label="Enviar"><svg class="mi" viewBox="0 -960 960 960" aria-hidden="true"><path d="M440-647 244-451q-12 12-28 11.5T188-452q-11-12-11.5-28t11.5-28l264-264q6-6 13-8.5t15-2.5q8 0 15 2.5t13 8.5l264 264q11 11 11 27.5T772-452q-12 12-28.5 12T715-452L520-647v447q0 17-11.5 28.5T480-160q-17 0-28.5-11.5T440-200v-447Z"/></svg></button>
           <button class="cbtn hidden" id="stopBtn" aria-label="Parar"><svg class="mi" viewBox="0 -960 960 960" aria-hidden="true"><path d="M240-320v-320q0-33 23.5-56.5T320-720h320q33 0 56.5 23.5T720-640v320q0 33-23.5 56.5T640-240H320q-33 0-56.5-23.5T240-320Zm80 0h320v-320H320v320Zm160-160Z"/></svg></button>
         </div>
+        <div class="suggest-chips">
+          <button data-ask-chat="Quais são os jogos de hoje e onde assistir? Use dados atuais.">⚽ Jogos de hoje</button>
+          <button data-ask="Crie uma imagem de ">🎨 Criar imagem</button>
+          <button data-ask="Escreva um texto sobre ">✍️ Escrever</button>
+          <button data-ask="Monte um plano de estudos de ">📚 Estudar</button>
+          <button data-ask="Crie um código para ">💻 Criar código</button>
+        </div>
+        <p class="disclaimer">A MarIA pode cometer erros. Confira informações importantes.</p>
       </div>
     </section>
 
@@ -1210,6 +1243,13 @@ select{background:var(--gpt-composer);color:var(--gpt-txt);border:1px solid var(
   </main>
 </section>
 
+<aside id="artefato">
+  <div class="artefato-head"><b>✦ Artefato</b>
+    <span><button class="gpt-icon" id="artefatoCopy" title="Copiar" aria-label="Copiar"><svg class="mi" viewBox="0 -960 960 960" aria-hidden="true"><path d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-520q0-17 11.5-28.5T160-720q17 0 28.5 11.5T200-680v520h400q17 0 28.5 11.5T640-120q0 17-11.5 28.5T600-80H200Zm160-240v-480 480Z"/></svg></button>
+    <button class="gpt-icon" id="artefatoClose" title="Fechar" aria-label="Fechar"><svg class="mi" viewBox="0 -960 960 960" aria-hidden="true"><path d="M480-424 284-228q-11 11-28 11t-28-11q-11-11-11-28t11-28l196-196-196-196q-11-11-11-28t11-28q11-11 28-11t28 11l196 196 196-196q11-11 28-11t28 11q11 11 11 28t-11 28L536-480l196 196q11 11 11 28t-11 28q-11 11-28 11t-28-11L480-424Z"/></svg></button></span></div>
+  <textarea id="artefatoTexto" placeholder="Escreva em Markdown aqui — a prévia aparece abaixo, como no Claude."></textarea>
+  <div id="artefatoPreview" class="body"></div>
+</aside>
 <!-- VOZ -->
 <div id="voiceOverlay">
   <div class="voice-card glass">
@@ -1540,7 +1580,7 @@ $("#modelMenu").onclick=e=>{
  const ro=e.target.closest(".reason-opt");if(ro){setNivel(ro.dataset.reason);closeMenus();toast("Nível de raciocínio: "+ro.dataset.reason)}
 };
 $$("[data-ask]").forEach(b=>b.onclick=()=>{closeMenus();$("#input").value=b.dataset.ask;$("#input").focus();syncComposer()});
-$("#webToggle").onclick=()=>{estado.web=!estado.web;$("#webState").textContent=estado.web?"Ligada":"Desligada";toast("Pesquisa na web: "+(estado.web?"ligada":"desligada"))};
+$("#webToggle").onclick=()=>{estado.web=!estado.web;$("#webState").textContent=estado.web?"Ligada":"Desligada";toast("Pesquisa profunda: "+(estado.web?"ligada":"desligada"))};
 
 /* ============ conversas ============ */
 function carregarConversas(){
@@ -1633,6 +1673,13 @@ document.addEventListener("click",e=>{
   if(e.target.closest("[data-view-go]")||e.target.closest(".conv"))$("#sidebar").classList.remove("open");
 });
 
+
+/* artefato estilo Claude */
+const artefatoTexto=$("#artefatoTexto");
+artefatoTexto.addEventListener("input",()=>{$("#artefatoPreview").innerHTML=md(artefatoTexto.value)});
+$("#artefatoClose").onclick=()=>$("#artefato").classList.remove("open");
+$("#artefatoCopy").onclick=()=>{navigator.clipboard?.writeText(artefatoTexto.value);toast("Artefato copiado ✦")};
+
 /* anexos */
 $("#attachFiles").onclick=()=>{closeMenus();$("#fileInput").click()};
 $("#fileInput").onchange=async e=>{
@@ -1649,7 +1696,7 @@ function renderAnexos(){
 }
 $("#attachChips").onclick=e=>{const b=e.target.closest("[data-unattach]");if(b){estado.anexos.splice(+b.dataset.unattach,1);renderAnexos()}};
 $("#attachCode").onclick=()=>{closeMenus();mudarView("chat");input.value="Crie um código para ";input.focus();syncComposer()};
-$("#attachCanvas").onclick=()=>{closeMenus();mudarView("chat");input.value="Escreva em markdown: ";input.focus();syncComposer()};
+$("#attachCanvas").onclick=()=>{closeMenus();$("#artefato").classList.add("open");$("#artefatoTexto").focus()};
 
 /* ============ chat: /api/chat com streaming + fallback local ============ */
 const input=$("#input");
@@ -1863,7 +1910,7 @@ async function enviarMensagem(textoForcado){
  input.value="";estado.gerando=true;estado.abort=new AbortController();
  salvarConversas();renderHistorico();renderFeed();syncComposer();
  const feedEl=$("#feed");const corpo=feedEl.lastElementChild?.querySelector(".body");
- if(corpo)corpo.innerHTML='<span class="dots"><span></span><span></span><span></span></span>';
+ if(corpo)corpo.innerHTML='<span class="pensando">✦ Pensando…</span>';
  const historico=conv.mensagens.slice(0,-2).map(m=>({role:m.role,content:m.text}));
  if(ehPedidoReal(texto)&&!anexos.length){
    bolha.text=await respostaReal(texto);
