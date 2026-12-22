@@ -415,6 +415,50 @@ main{padding:14px 16px 14px 6px}
 #view-chat.home{justify-content:center;padding-bottom:6vh}
 #view-chat.home .scroll{flex:none;overflow:visible;padding-bottom:0}
 #view-chat.home .hero{padding:0 16px 28px}
+
+/* Estudos estilo referência */
+.estudos-scroll{background:#0b0b0c;border-radius:26px}
+.estudos-screen{max-width:880px}
+.estudos-hero{text-align:center;padding:34px 0 30px}
+.estudos-hero .mi{width:30px;height:30px;color:#e8eaed}
+.estudos-hero h2{font-size:clamp(28px,4vw,40px);font-weight:500;letter-spacing:-.02em;margin-top:12px;color:#f2f3f5}
+.estudos-cards{display:grid;grid-template-columns:1.9fr 1fr 1fr 1fr;gap:16px}
+.estudo-card{text-align:left;color:#e8eaed}
+.estudo-card b{display:block;font-size:15px;font-weight:500;line-height:1.35;margin-top:12px;padding:0 4px}
+.estudo-art{display:block;height:150px;border-radius:26px;overflow:hidden;position:relative}
+.art-ementa{background:radial-gradient(circle at 50% 50%,#fff3e0 0 12%,#f7c8d8 26%,#b388ff 55%,#26306e 100%)}
+.art-ementa::after{content:"";position:absolute;inset:0;background:
+ repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,255,255,.55) 0 6deg,transparent 6deg 18deg);
+ -webkit-mask:radial-gradient(circle at 50% 50%,transparent 0 18%,#000 42%);mask:radial-gradient(circle at 50% 50%,transparent 0 18%,#000 42%)}
+.art-galaxia{background:radial-gradient(ellipse 90% 34% at 50% 52%,#fff8e1 0 8%,#f9a825 22%,#5e35b1 48%,#0d1026 78%)}
+.art-galaxia::after{content:"";position:absolute;inset:0;background:
+ radial-gradient(2px 2px at 22% 30%,#fff,transparent),radial-gradient(2px 2px at 74% 22%,#fff,transparent),
+ radial-gradient(1.5px 1.5px at 58% 74%,#fff,transparent),radial-gradient(1.5px 1.5px at 34% 82%,#fff,transparent),
+ radial-gradient(2px 2px at 86% 62%,#fff,transparent)}
+.art-teste{background:#17181a;display:grid;grid-template-columns:repeat(3,34px);gap:10px;place-content:center}
+.art-teste i{width:34px;height:34px;border-radius:50%;background:#4ade80;position:relative}
+.art-teste i:nth-child(1){grid-column:2}
+.art-teste i:nth-child(2){grid-column:2}
+.art-teste i:nth-child(3){grid-column:3;grid-row:2}
+.art-teste i:nth-child(1)::after,.art-teste i:nth-child(3)::after,.art-teste i:nth-child(4)::after{
+ content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:#0b0b0c;font-weight:900;font-size:17px}
+.art-cartoes{background:linear-gradient(145deg,#f5f0e6 0 34%,#1c1d20 34% 66%,#3b4a8c 66%)}
+.art-cartoes::after{content:"π";position:absolute;right:16px;bottom:2px;font-size:74px;font-weight:700;color:rgba(255,255,255,.85)}
+.notebooks-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:44px 0 16px}
+.notebooks-head h3{font-size:16px;font-weight:600;color:#c9ccd1}
+.novo-notebook{padding:12px 20px;border-radius:999px;background:#1e1f20;color:#e8eaed;font-weight:600;border:1px solid rgba(255,255,255,.1)}
+.novo-notebook:hover{background:#2a2b2d}
+.novo-notebook-form{display:flex;gap:10px;margin-bottom:14px}
+.novo-notebook-form input{flex:1;padding:13px 17px;border-radius:999px;border:1px solid var(--stroke);background:#1e1f20;color:#e8eaed;font-size:16px;outline:0;min-width:0}
+.notebook{width:100%;text-align:left;background:#1e1f20;border-radius:26px;padding:24px 26px;color:#e8eaed;margin-bottom:12px}
+.notebook:hover{background:#242526}
+.notebook b{font-size:17px;font-weight:500;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.notebook small{color:#9aa0a6;font-style:italic;display:block;margin-top:26px}
+.notebook span{display:flex;justify-content:space-between;align-items:center;margin-top:4px;font-size:15px}
+@media(max-width:900px){
+ .estudos-cards{grid-template-columns:1fr 1fr}
+ .estudo-art{height:118px}
+}
 </style>
 </head>
 <body>
@@ -893,10 +937,29 @@ main{padding:14px 16px 14px 6px}
     </div></div></section>
 
     <!-- ESTUDOS -->
-    <section class="view" id="view-estudos"><div class="scroll"><div class="screen">
-      <div class="screen-head"><span class="eyebrow">Turbine seus estudos</span><h2>Estudos</h2>
-      <p id="estudosIntro">Matérias reais. Toque em um assunto para pedir plano, resumo ou exercícios à MarIA.</p></div>
-      <label class="searchbar glass"><svg class="mi" viewBox="0 -960 960 960" aria-hidden="true"><path d="M380-320q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l224 224q11 11 11 28t-11 28q-11 11-28 11t-28-11L532-372q-30 24-69 38t-83 14Zm0-80q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/></svg>
+    <section class="view" id="view-estudos"><div class="scroll estudos-scroll"><div class="screen estudos-screen">
+      <div class="estudos-hero">
+        <svg class="mi" viewBox="0 -960 960 960" aria-hidden="true"><path d="M242-249q-20-11-31-29.5T200-320v-192l-96-53q-11-6-16-15t-5-20q0-11 5-20t16-15l338-184q9-5 18.5-7.5T480-829q10 0 19.5 2.5T518-819l381 208q10 5 15.5 14.5T920-576v256q0 17-11.5 28.5T880-280q-17 0-28.5-11.5T840-320v-236l-80 44v192q0 23-11 41.5T718-249L518-141q-9 5-18.5 7.5T480-131q-10 0-19.5-2.5T442-141L242-249Zm238-203 274-148-274-148-274 148 274 148Zm0 241 200-108v-151l-161 89q-9 5-19 7.5t-20 2.5q-10 0-20-2.5t-19-7.5l-161-89v151l200 108Zm0-241Zm0 121Zm0 0Z"/></svg>
+        <h2>Turbine seus estudos</h2>
+      </div>
+      <div class="estudos-cards">
+        <button class="estudo-card" data-study-ask="Transforme esta ementa em um notebook de estudos completo, com tópicos, resumos e exercícios. Vou colar a ementa a seguir: ">
+          <span class="estudo-art art-ementa"></span><b>Transformar sua ementa em um notebook de estudos</b></button>
+        <button class="estudo-card" data-study-ask="Quero testar descobertas imersivas: me apresente um tema científico fascinante, explique de forma imersiva e termine com 3 perguntas para eu responder.">
+          <span class="estudo-art art-galaxia"></span><b>Teste as descobertas imersivas</b></button>
+        <button class="estudo-card" data-study-ask="Hora do teste: monte um quiz de 5 perguntas sobre conhecimentos gerais, uma de cada vez, corrigindo cada resposta minha.">
+          <span class="estudo-art art-teste"><i></i><i></i><i></i><i></i><i></i><i></i></span><b>Hora do teste</b></button>
+        <button class="estudo-card" data-study-ask="Crie 10 cartões de estudo (flashcards) em tabela Markdown, frente e verso, sobre o tema que eu indicar a seguir: ">
+          <span class="estudo-art art-cartoes"></span><b>Criar cartões de estudo</b></button>
+      </div>
+      <div class="notebooks-head"><h3>Seus notebooks de estudo</h3>
+        <button class="novo-notebook" id="novoNotebook">+ Novo notebook</button></div>
+      <div class="novo-notebook-form hidden" id="novoNotebookForm">
+        <input id="notebookTitulo" placeholder="Nome do notebook (ex.: Simulados de Concurso Público)">
+        <button class="btn" id="criarNotebook">Criar</button>
+      </div>
+      <div id="notebooksList"></div>
+      <label class="searchbar glass" style="margin-top:26px"><svg class="mi" viewBox="0 -960 960 960" aria-hidden="true"><path d="M380-320q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l224 224q11 11 11 28t-11 28q-11 11-28 11t-28-11L532-372q-30 24-69 38t-83 14Zm0-80q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/></svg>
         <input id="studySearch" placeholder="Buscar matéria…"><span class="badge" id="studyTotal"></span></label>
       <div id="studyAreas"></div>
       <div class="card glass hidden" id="studyEmpty">Nenhuma matéria encontrada. Tente outro termo.</div>
@@ -1462,6 +1525,38 @@ function renderFeed(){
 }
 $("#feed").onclick=e=>{const b=e.target.closest("[data-copy]");if(b){navigator.clipboard?.writeText(b.dataset.copy);toast("Resposta copiada ✦")}};
 
+
+/* notebooks de estudo */
+function notebooks(){try{return JSON.parse(localStorage.getItem("maria_notebooks")||"[]")}catch{return[]}}
+function renderNotebooks(){
+  const lista=notebooks(),box=$("#notebooksList");if(!box)return;
+  box.innerHTML=lista.length?lista.map((n,i)=>`<button class="notebook" data-notebook="${i}">
+    <b>📘 ${esc(n.titulo)}</b><small>Continuar aprendendo</small>
+    <span>${esc(n.ultimo||"Começar agora")}<span aria-hidden="true">↩</span></span></button>`).join("")
+   :`<button class="notebook" data-notebook="-1"><b>📘 Simulados de Concurso Público (Banco do Brasil, Caixa Econômica Federal e Polícia…)</b>
+     <small>Continuar aprendendo</small><span>Eletromagnetismo<span aria-hidden="true">↩</span></span></button>`;
+}
+renderNotebooks();
+$("#novoNotebook").onclick=()=>{$("#novoNotebookForm").classList.toggle("hidden");$("#notebookTitulo").focus()};
+$("#criarNotebook").onclick=()=>{
+  const t=$("#notebookTitulo").value.trim();if(!t)return;
+  const lista=notebooks();lista.unshift({titulo:t,ultimo:"Começar agora"});
+  localStorage.setItem("maria_notebooks",JSON.stringify(lista));
+  $("#notebookTitulo").value="";$("#novoNotebookForm").classList.add("hidden");renderNotebooks();
+  toast("Notebook criado 📘");
+};
+document.addEventListener("click",e=>{
+  const card=e.target.closest("[data-study-ask]");
+  if(card){mudarView("chat");input.value=card.dataset.studyAsk;syncComposer();input.focus();return}
+  const nb=e.target.closest("[data-notebook]");
+  if(nb){
+    const lista=notebooks(),item=lista[+nb.dataset.notebook];
+    const titulo=item?item.titulo:"Simulados de Concurso Público (Banco do Brasil, Caixa Econômica Federal e Polícia)";
+    mudarView("chat");
+    enviarMensagem(`Continue meu notebook de estudos "${titulo}": retome de onde parei, resuma o último tópico e me passe o próximo passo com exercícios.`);
+  }
+});
+
 /* anexos */
 $("#attachFiles").onclick=()=>{closeMenus();$("#fileInput").click()};
 $("#fileInput").onchange=async e=>{
@@ -1504,7 +1599,9 @@ function respostaLocal(q){
  if(s.includes("oração")||s.includes("rezar")||s.includes("aparecida"))return "Com fé e respeito, uma oração para você:\n\n> Nossa Senhora Aparecida, mãe querida, acolhei nosso coração, iluminai nossos caminhos e guardai nossa família sob vosso manto azul. Amém. 🙏💙";
  if(s.includes("estudar")||s.includes("plano"))return "Vamos estudar juntos! 📚✦\n\n**Plano de estudo**\n- Objetivos claros para a semana\n- Tópicos essenciais em ordem de aprendizado\n- Trilha de 7 dias, um passo por dia\n- 3 exercícios com gabarito para fixar\n\nMe diga seu nível — fundamental, médio, técnico ou superior — que eu detalho a trilha para você.";
  if(s.includes("obrigado")||s.includes("valeu"))return "Por nada! Estou aqui para você, sempre que precisar. 💙";
- return `## Entendi 💙\n\n> ${q}\n\n### O que eu já consigo fazer de verdade aqui\n\n- ⚽ **Jogos de hoje** com placar e onde assistir (ESPN)\n- 🌦️ **Clima de qualquer cidade** (Open-Meteo)\n- 🧮 **Cálculos**: porcentagem, juros compostos e contas\n- 💻 **Código** pronto em JavaScript, Python e HTML\n- 📚 **Plano de estudos** de qualquer matéria\n- 🔎 **Pesquisa** de pessoas, lugares e conceitos\n\nMe peça uma dessas — ou detalhe o que você quer que eu organize a resposta em Markdown, passo a passo.`;
+ return `Não consegui responder **“${q}”** só com o que tenho aqui no modo local.
+
+Me dê um detalhe a mais — o tema, a matéria ou o que você quer como resultado — que eu respondo direto ao ponto, sem enrolação.`;
 }
 /* ============ motor local real: ESPN, Open-Meteo, Wikipédia, cálculo, código e estudos — tudo em Markdown ============ */
 const fmtBRL=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
@@ -1632,7 +1729,7 @@ function calculoMarkdown(q){
  return null;
 }
 async function wikiMarkdown(q){
- const m=q.match(/(?:quem (?:é|foi)|o que é|o que foi|me fale sobre|pesquise sobre)\s+(.+?)[?.!]*$/i);
+ const m=q.match(/(?:quem (?:é|foi)|o que é|o que foi|me fale sobre|pesquise sobre|explique|defina|onde fica|quando foi|como funciona(?: o| a)?|por que existe(?: o| a)?)\s+(.+?)[?.!]*$/i);
  if(!m)return null;
  const termo=m[1].trim();
  const r=await fetch("https://pt.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(termo));
@@ -1796,7 +1893,7 @@ function renderEstudos(termo=""){
  }).join("");
  $("#studyTotal").textContent=termo?`${visiveis} de ${TOTAL} matérias`:`${TOTAL} matérias`;
  $("#studyEmpty").classList.toggle("hidden",visiveis>0);
- $("#estudosIntro").textContent=`Mais de ${TOTAL} matérias reais. Toque em um assunto para pedir plano, resumo ou exercícios à MarIA.`;
+ 
 }
 renderEstudos();
 $("#studySearch").oninput=e=>renderEstudos(e.target.value);
