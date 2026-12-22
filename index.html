@@ -588,6 +588,37 @@ select{background:var(--gpt-composer);color:var(--gpt-txt);border:1px solid var(
  border-radius:14px;padding:14px;font-size:15px;line-height:1.6;outline:0}
 #artefatoPreview{flex:1;overflow-y:auto;padding:16px 4px;color:var(--gpt-txt);line-height:1.65}
 .msg .body{font-size:16px}
+
+/* ============ login igual ao ChatGPT ============ */
+#loginScreen{display:flex;align-items:center;justify-content:center;background:var(--gpt-bg);min-height:100dvh;padding:24px}
+.login-hero{display:none}
+.auth{background:transparent;border:0;box-shadow:none;backdrop-filter:none;width:min(400px,100%);padding:0;text-align:center}
+.auth .avatar-a{width:56px;height:56px;margin:0 auto 18px;display:block}
+#authTitle{font-size:30px;font-weight:600;color:var(--gpt-txt);margin:0 0 26px;letter-spacing:-.01em}
+.auth .tabs{display:none}
+.auth .field{margin-bottom:14px;text-align:left}
+.auth .field label{display:none}
+.auth .field .box{background:transparent;border:1px solid var(--gpt-line);border-radius:8px;padding:0 14px;height:52px;display:flex;align-items:center}
+.auth .field .box:focus-within{border-color:#10a37f;box-shadow:0 0 0 1px #10a37f}
+.auth .field .box svg.mi{display:none}
+.auth .field input{background:transparent;border:0;outline:0;color:var(--gpt-txt);font-size:16px;width:100%}
+.auth .field input::placeholder{color:var(--gpt-mut)}
+.auth .iconbtn{display:flex;color:var(--gpt-mut)}
+.auth-row{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--gpt-mut);margin:4px 0 18px}
+.auth .primary{width:100%;height:52px;border-radius:999px;background:var(--gpt-txt);color:var(--gpt-bg);
+ font-size:16px;font-weight:600;border:0;cursor:pointer}
+.auth .primary:hover{opacity:.88}
+.auth-switch{font-size:14px;color:var(--gpt-mut);margin:16px 0 0}
+.auth-switch button{background:none;border:0;color:#10a37f;font-size:14px;cursor:pointer;padding:0}
+.divider{display:flex;align-items:center;gap:14px;color:var(--gpt-mut);font-size:12px;margin:24px 0}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--gpt-line)}
+.auth .social,.auth .local{width:100%;height:52px;border-radius:999px;background:transparent;border:1px solid var(--gpt-line);
+ color:var(--gpt-txt);font-size:15px;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;margin-bottom:12px;backdrop-filter:none}
+.auth .social:hover,.auth .local:hover{background:var(--gpt-hover)}
+.auth-legal{margin-top:28px;font-size:13px}
+.auth-legal a{color:var(--gpt-mut);text-decoration:none}
+.auth-legal span{color:var(--gpt-mut);margin:0 8px}
+.auth-foot{color:var(--gpt-mut);font-size:13px}
 </style>
 </head>
 <body>
@@ -773,32 +804,33 @@ select{background:var(--gpt-composer);color:var(--gpt-txt);border:1px solid var(
     <ellipse cx="150" cy="478" rx="78" ry="30"/><ellipse cx="256" cy="490" rx="96" ry="32"/><ellipse cx="362" cy="478" rx="78" ry="30"/>
   </g>
 </svg>
-    <h2 id="authTitle">Entrar na sua conta</h2>
+    <h2 id="authTitle">Boas-vindas de volta</h2>
     <div class="tabs glass">
       <button id="tabLogin" class="active">Entrar</button>
       <button id="tabRegister">Criar conta</button>
     </div>
     <div class="auth-error" id="authError"></div>
     <form id="formLogin">
-      <div class="field"><label>E-mail</label><div class="box"><svg class="mi" viewBox="0 -960 960 960" aria-hidden="true"><path d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm640-480L501-453q-5 3-10.5 4.5T480-447q-5 0-10.5-1.5T459-453L160-640v400h640v-400ZM480-520l320-200H160l320 200ZM160-640v10-59 1-32 32-.5 58.5-10 400-400Z"/></svg><input type="email" id="loginEmail" placeholder="voce@email.com" required></div></div>
+      <div class="field"><label>E-mail</label><div class="box"><svg class="mi" viewBox="0 -960 960 960" aria-hidden="true"><path d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm640-480L501-453q-5 3-10.5 4.5T480-447q-5 0-10.5-1.5T459-453L160-640v400h640v-400ZM480-520l320-200H160l320 200ZM160-640v10-59 1-32 32-.5 58.5-10 400-400Z"/></svg><input type="email" id="loginEmail" placeholder="Endereço de e-mail" required></div></div>
       <div class="field"><label>Senha</label><div class="box"><svg class="mi" viewBox="0 -960 960 960" aria-hidden="true"><path d="M240-80q-33 0-56.5-23.5T160-160v-400q0-33 23.5-56.5T240-640h40v-80q0-83 58.5-141.5T480-920q83 0 141.5 58.5T680-720v80h40q33 0 56.5 23.5T800-560v400q0 33-23.5 56.5T720-80H240Zm0-80h480v-400H240v400Zm240-120q33 0 56.5-23.5T560-360q0-33-23.5-56.5T480-440q-33 0-56.5 23.5T400-360q0 33 23.5 56.5T480-280ZM360-640h240v-80q0-50-35-85t-85-35q-50 0-85 35t-35 85v80ZM240-160v-400 400Z"/></svg><input type="password" id="loginPass" placeholder="Sua senha" required>
         <button type="button" class="iconbtn" data-eye="loginPass" aria-label="Mostrar senha"><svg class="mi" viewBox="0 -960 960 960" aria-hidden="true"><path d="M480-320q75 0 127.5-52.5T660-500q0-75-52.5-127.5T480-680q-75 0-127.5 52.5T300-500q0 75 52.5 127.5T480-320Zm0-72q-45 0-76.5-31.5T372-500q0-45 31.5-76.5T480-608q45 0 76.5 31.5T588-500q0 45-31.5 76.5T480-392Zm0 192q-134 0-244.5-72T61-462q-5-9-7.5-18.5T51-500q0-10 2.5-19.5T61-538q64-118 174.5-190T480-800q134 0 244.5 72T899-538q5 9 7.5 18.5T909-500q0 10-2.5 19.5T899-462q-64 118-174.5 190T480-200Zm0-300Zm0 220q113 0 207.5-59.5T832-500q-50-101-144.5-160.5T480-720q-113 0-207.5 59.5T128-500q50 101 144.5 160.5T480-280Z"/></svg></button></div></div>
       <div class="auth-row"><label><input type="checkbox" id="remember" checked>Manter conectado</label>
         <button type="button" class="link" id="forgot">Esqueci a senha</button></div>
-      <button class="primary" type="submit">Entrar</button>
+      <button class="primary" type="submit">Continuar</button>
     </form>
     <form id="formRegister" class="hidden">
       <div class="field"><label>Nome completo</label><div class="box"><svg class="mi" viewBox="0 -960 960 960" aria-hidden="true"><path d="M480-480q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 66-47 113t-113 47ZM160-240v-32q0-34 17.5-62.5T224-378q62-31 126-46.5T480-440q66 0 130 15.5T736-378q29 15 46.5 43.5T800-272v32q0 33-23.5 56.5T720-160H240q-33 0-56.5-23.5T160-240Zm80 0h480v-32q0-11-5.5-20T700-306q-54-27-109-40.5T480-360q-56 0-111 13.5T260-306q-9 5-14.5 14t-5.5 20v32Zm240-320q33 0 56.5-23.5T560-640q0-33-23.5-56.5T480-720q-33 0-56.5 23.5T400-640q0 33 23.5 56.5T480-560Zm0-80Zm0 400Z"/></svg><input id="regName" placeholder="Seu nome" required></div></div>
-      <div class="field"><label>E-mail</label><div class="box"><svg class="mi" viewBox="0 -960 960 960" aria-hidden="true"><path d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm640-480L501-453q-5 3-10.5 4.5T480-447q-5 0-10.5-1.5T459-453L160-640v400h640v-400ZM480-520l320-200H160l320 200ZM160-640v10-59 1-32 32-.5 58.5-10 400-400Z"/></svg><input type="email" id="regEmail" placeholder="voce@email.com" required></div></div>
+      <div class="field"><label>E-mail</label><div class="box"><svg class="mi" viewBox="0 -960 960 960" aria-hidden="true"><path d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm640-480L501-453q-5 3-10.5 4.5T480-447q-5 0-10.5-1.5T459-453L160-640v400h640v-400ZM480-520l320-200H160l320 200ZM160-640v10-59 1-32 32-.5 58.5-10 400-400Z"/></svg><input type="email" id="regEmail" placeholder="Endereço de e-mail" required></div></div>
       <div class="field"><label>Senha</label><div class="box"><svg class="mi" viewBox="0 -960 960 960" aria-hidden="true"><path d="M240-80q-33 0-56.5-23.5T160-160v-400q0-33 23.5-56.5T240-640h40v-80q0-83 58.5-141.5T480-920q83 0 141.5 58.5T680-720v80h40q33 0 56.5 23.5T800-560v400q0 33-23.5 56.5T720-80H240Zm0-80h480v-400H240v400Zm240-120q33 0 56.5-23.5T560-360q0-33-23.5-56.5T480-440q-33 0-56.5 23.5T400-360q0 33 23.5 56.5T480-280ZM360-640h240v-80q0-50-35-85t-85-35q-50 0-85 35t-35 85v80ZM240-160v-400 400Z"/></svg><input type="password" id="regPass" placeholder="Mínimo 6 caracteres" minlength="6" required></div></div>
       <div class="field"><label>Confirmar senha</label><div class="box"><svg class="mi" viewBox="0 -960 960 960" aria-hidden="true"><path d="M240-80q-33 0-56.5-23.5T160-160v-400q0-33 23.5-56.5T240-640h40v-80q0-83 58.5-141.5T480-920q83 0 141.5 58.5T680-720v80h40q33 0 56.5 23.5T800-560v400q0 33-23.5 56.5T720-80H240Zm0-80h480v-400H240v400Zm240-120q33 0 56.5-23.5T560-360q0-33-23.5-56.5T480-440q-33 0-56.5 23.5T400-360q0 33 23.5 56.5T480-280ZM360-640h240v-80q0-50-35-85t-85-35q-50 0-85 35t-35 85v80ZM240-160v-400 400Z"/></svg><input type="password" id="regPass2" placeholder="Repita a senha" required></div></div>
       <button class="primary" type="submit">Criar conta</button>
       <p class="auth-foot">Ao criar uma conta você concorda com os Termos e a Política de Privacidade.</p>
     </form>
-    <div class="divider">ou continue com</div>
+    <p class="auth-switch" id="authSwitch">Não tem uma conta? <button type="button" id="switchAuth">Cadastre-se</button></p>
+    <div class="divider">OU</div>
     <button class="social glass" id="btnGoogle"><span class="logo-chip"><svg class="logo" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/><path d="M1 1h22v22H1z" fill="none"/></svg></span><span id="googleText">Continuar com Google</span></button>
     <button class="local glass" id="btnLocal"><svg class="mi" viewBox="0 -960 960 960" aria-hidden="true"><path d="M480-480q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 66-47 113t-113 47ZM160-240v-32q0-34 17.5-62.5T224-378q62-31 126-46.5T480-440q66 0 130 15.5T736-378q29 15 46.5 43.5T800-272v32q0 33-23.5 56.5T720-160H240q-33 0-56.5-23.5T160-240Zm80 0h480v-32q0-11-5.5-20T700-306q-54-27-109-40.5T480-360q-56 0-111 13.5T260-306q-9 5-14.5 14t-5.5 20v32Zm240-320q33 0 56.5-23.5T560-640q0-33-23.5-56.5T480-720q-33 0-56.5 23.5T400-640q0 33 23.5 56.5T480-560Zm0-80Zm0 400Z"/></svg>Explorar em modo local</button>
-    <p class="auth-foot">© 2026 W3 Labs · MarIA<br>Problemas para entrar? Fale com o suporte</p>
+    <p class="auth-foot auth-legal"><a href="#" onclick="return false">Termos de Uso</a> <span>|</span> <a href="#" onclick="return false">Política de Privacidade</a></p>
   </div>
 </section>
 
@@ -1410,7 +1442,7 @@ const _fg=$("#featGrid");if(_fg)_fg.innerHTML=FEATURES.map(f=>`<div class="feat 
 function authTab(reg){
  $("#tabLogin").classList.toggle("active",!reg);$("#tabRegister").classList.toggle("active",reg);
  $("#formLogin").classList.toggle("hidden",reg);$("#formRegister").classList.toggle("hidden",!reg);
- $("#authTitle").textContent=reg?"Criar sua conta":"Entrar na sua conta";showAuthError("");
+ $("#authTitle").textContent=reg?"Criar conta":"Boas-vindas de volta";showAuthError("");
 }
 $("#tabLogin").onclick=()=>authTab(false);$("#tabRegister").onclick=()=>authTab(true);
 function showAuthError(t){const e=$("#authError");e.textContent=t;e.classList.toggle("show",!!t)}
@@ -1679,6 +1711,15 @@ const artefatoTexto=$("#artefatoTexto");
 artefatoTexto.addEventListener("input",()=>{$("#artefatoPreview").innerHTML=md(artefatoTexto.value)});
 $("#artefatoClose").onclick=()=>$("#artefato").classList.remove("open");
 $("#artefatoCopy").onclick=()=>{navigator.clipboard?.writeText(artefatoTexto.value);toast("Artefato copiado ✦")};
+
+
+/* alternar entrar/cadastrar igual ao ChatGPT */
+$("#switchAuth").onclick=()=>{
+ const criando=$("#formRegister").classList.contains("hidden");
+ (criando?$("#tabRegister"):$("#tabLogin")).click();
+ $("#authSwitch").firstChild.textContent=criando?"Já tem uma conta? ":"Não tem uma conta? ";
+ $("#switchAuth").textContent=criando?"Entrar":"Cadastre-se";
+};
 
 /* anexos */
 $("#attachFiles").onclick=()=>{closeMenus();$("#fileInput").click()};
