@@ -410,6 +410,11 @@ main{padding:14px 16px 14px 6px}
  .composer{max-width:100%}
 }
 @media(max-width:640px){.model-btn small{display:none}.model-btn{max-width:34vw}}
+
+/* tela inicial: saudação + caixa no meio */
+#view-chat.home{justify-content:center;padding-bottom:6vh}
+#view-chat.home .scroll{flex:none;overflow:visible;padding-bottom:0}
+#view-chat.home .hero{padding:0 16px 28px}
 </style>
 </head>
 <body>
@@ -1449,7 +1454,9 @@ function msgHtml(m){
 }
 function renderFeed(){
  const c=conversaAtual(),feed=$("#feed");
- $("#chatHero").style.display=(!c||!c.mensagens.length)?"":"none";
+ const vazia=!c||!c.mensagens.length;
+ $("#chatHero").style.display=vazia?"":"none";
+ $("#view-chat").classList.toggle("home",vazia);
  feed.innerHTML=c?c.mensagens.map(msgHtml).join(""):"";
  $("#chatScroll").scrollTop=$("#chatScroll").scrollHeight;
 }
