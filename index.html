@@ -566,7 +566,7 @@ select{background:var(--gpt-composer);color:var(--gpt-txt);border:1px solid var(
 
 /* ============ mistura ChatGPT + Claude + Gemini ============ */
 .hero h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(28px,3.6vw,38px)}
-.hero h1::before{content:"✦ ";background:linear-gradient(90deg,#4285f4,#9b72cb,#d96570);
+.hero h1::before{content:"✡ ";background:linear-gradient(90deg,#0038b8,#4d7dd1,#ffffff);
  -webkit-background-clip:text;background-clip:text;color:transparent;font-family:inherit}
 .composer:focus-within{border-color:transparent;
  background:linear-gradient(var(--gpt-composer),var(--gpt-composer)) padding-box,
@@ -1223,7 +1223,7 @@ select{background:var(--gpt-composer);color:var(--gpt-txt);border:1px solid var(
     <ellipse cx="150" cy="478" rx="78" ry="30"/><ellipse cx="256" cy="490" rx="96" ry="32"/><ellipse cx="362" cy="478" rx="78" ry="30"/>
   </g>
 </svg>
-        <div><b style="font-size:23px">MarIA ✦</b>
+        <div><b style="font-size:23px">MarIA ✡</b>
         <p style="color:var(--mut);line-height:1.55;margin-top:4px">Avatar oficial: Nossa Senhora Aparecida em vetor · W3 Labs</p></div>
       </div>
 
@@ -1280,7 +1280,7 @@ select{background:var(--gpt-composer);color:var(--gpt-txt);border:1px solid var(
 </section>
 
 <aside id="artefato">
-  <div class="artefato-head"><b>✦ Artefato</b>
+  <div class="artefato-head"><b>✡ Artefato</b>
     <span><button class="gpt-icon" id="artefatoCopy" title="Copiar" aria-label="Copiar"><svg class="mi" viewBox="0 -960 960 960" aria-hidden="true"><path d="M360-240q-33 0-56.5-23.5T280-320v-480q0-33 23.5-56.5T360-880h360q33 0 56.5 23.5T800-800v480q0 33-23.5 56.5T720-240H360Zm0-80h360v-480H360v480ZM200-80q-33 0-56.5-23.5T120-160v-520q0-17 11.5-28.5T160-720q17 0 28.5 11.5T200-680v520h400q17 0 28.5 11.5T640-120q0 17-11.5 28.5T600-80H200Zm160-240v-480 480Z"/></svg></button>
     <button class="gpt-icon" id="artefatoClose" title="Fechar" aria-label="Fechar"><svg class="mi" viewBox="0 -960 960 960" aria-hidden="true"><path d="M480-424 284-228q-11 11-28 11t-28-11q-11-11-11-28t11-28l196-196-196-196q-11-11-11-28t11-28q11-11 28-11t28 11l196 196 196-196q11-11 28-11t28 11q11 11 11 28t-11 28L536-480l196 196q11 11 11 28t-11 28q-11 11-28 11t-28-11L480-424Z"/></svg></button></span></div>
   <textarea id="artefatoTexto" placeholder="Escreva em Markdown aqui — a prévia aparece abaixo, como no Claude."></textarea>
@@ -1644,7 +1644,7 @@ $("#convList").onclick=e=>{
  if(conv){estado.convAtual=conv.dataset.conv;mudarView("chat");renderHistorico();renderFeed()}
 };
 $("#newChat").onclick=()=>{estado.convAtual=null;mudarView("chat");renderHistorico();renderFeed();$("#input").focus()};
-$("#clearConvs").onclick=()=>{estado.conversas=[];estado.convAtual=null;salvarConversas();renderHistorico();renderFeed();toast("Conversas locais limpas ✦")};
+$("#clearConvs").onclick=()=>{estado.conversas=[];estado.convAtual=null;salvarConversas();renderHistorico();renderFeed();toast("Conversas locais limpas ✡")};
 
 /* markdown simples */
 function md(t){
@@ -1697,7 +1697,7 @@ function renderFeed(){
  feed.innerHTML=c?c.mensagens.map(msgHtml).join(""):"";
  $("#chatScroll").scrollTop=$("#chatScroll").scrollHeight;
 }
-$("#feed").onclick=e=>{const b=e.target.closest("[data-copy]");if(b){navigator.clipboard?.writeText(b.dataset.copy);toast("Resposta copiada ✦")}};
+$("#feed").onclick=e=>{const b=e.target.closest("[data-copy]");if(b){navigator.clipboard?.writeText(b.dataset.copy);toast("Resposta copiada ✡")}};
 
 
 
@@ -1718,7 +1718,7 @@ document.addEventListener("click",e=>{
 const artefatoTexto=$("#artefatoTexto");
 artefatoTexto.addEventListener("input",()=>{$("#artefatoPreview").innerHTML=md(artefatoTexto.value)});
 $("#artefatoClose").onclick=()=>$("#artefato").classList.remove("open");
-$("#artefatoCopy").onclick=()=>{navigator.clipboard?.writeText(artefatoTexto.value);toast("Artefato copiado ✦")};
+$("#artefatoCopy").onclick=()=>{navigator.clipboard?.writeText(artefatoTexto.value);toast("Artefato copiado ✡")};
 
 
 /* alternar entrar/cadastrar igual ao ChatGPT */
@@ -1771,7 +1771,7 @@ function respostaLocal(q){
  if(/(tudo bem|como voce esta|como vai|como esta)/.test(s))
    return "Estou bem, obrigada por perguntar! 💙 E você, como está? Me conta o que você quer fazer hoje que eu ajudo.";
  if(/(quem e voce|seu nome|o que voce e)/.test(s))
-   return "Eu sou a **MarIA**, a IA da W3 Labs. ✦\n\nMeu nome é uma homenagem a **Loivy Maria Oldoni Walker** e meu avatar oficial é Nossa Senhora Aparecida em vetor — fé, cuidado e acolhimento em cada conversa.";
+   return "Eu sou a **MarIA**, a IA da W3 Labs. ✡\n\nMeu nome é uma homenagem a **Loivy Maria Oldoni Walker** e meu avatar oficial é Nossa Senhora Aparecida em vetor — fé, cuidado e acolhimento em cada conversa.";
  if(/(quem (te )?criou|quem fez voce|seu criador)/.test(s))
    return "Fui criada pelo **W3** (Willyan Wilson Walker), da **W3 Labs**, em homenagem à mãe dele, **Loivy Maria Oldoni Walker**. 💙";
  if(s.includes("loivy")||s.includes("homenagem")||/(sua mae|mae do w3)/.test(s))
@@ -1780,7 +1780,7 @@ function respostaLocal(q){
    return "Com fé e respeito, uma oração para você:\n\n> Nossa Senhora Aparecida, mãe querida, acolhei nosso coração, iluminai nossos caminhos e guardai nossa família sob vosso manto azul. Amém. 🙏💙";
  if(/(obrigad|valeu|agradeco)/.test(s))return "Por nada! Estou aqui para você, sempre que precisar. 💙";
  if(/^(tchau|ate logo|ate mais|fui)([!., ]|$)/.test(s))return "Até logo! Foi bom conversar com você. 💙 Quando voltar, estou aqui.";
- if(/^(sim|claro|pode|quero|isso)([!., ]|$)/.test(s))return "Perfeito! Me diz só o próximo passo que eu continuo daqui. ✦";
+ if(/^(sim|claro|pode|quero|isso)([!., ]|$)/.test(s))return "Perfeito! Me diz só o próximo passo que eu continuo daqui. ✡";
  if(/^(nao|agora nao|depois)([!., ]|$)/.test(s))return "Sem problema. Quando quiser retomar, é só chamar. 💙";
  if(/(piada|me faz rir)/.test(s))return "Por que o livro de matemática se suicidou?\n\nPorque tinha muitos problemas. 😄";
  if(/(ajuda|o que voce faz|o que voce sabe|suas funcoes)/.test(s))
@@ -2190,7 +2190,7 @@ async function enviarMensagem(textoForcado){
  input.value="";estado.gerando=true;estado.abort=new AbortController();
  salvarConversas();renderHistorico();renderFeed();syncComposer();
  const feedEl=$("#feed");const corpo=feedEl.lastElementChild?.querySelector(".body");
- if(corpo)corpo.innerHTML='<span class="pensando">✦ Pensando…</span>';
+ if(corpo)corpo.innerHTML='<span class="pensando">✡ Pensando…</span>';
  const historico=conv.mensagens.slice(0,-2).map(m=>({role:m.role,content:m.text}));
  if(ehPedidoReal(texto)&&!anexos.length){
    bolha.text=await respostaReal(texto);
@@ -2325,7 +2325,7 @@ $("#studyPlan").innerHTML=PLAN.map((p,i)=>`<div class="row" data-plan="${i}" sty
  <span class="ric">${icon("check")}</span><span class="grow">${p[0]}</span><small>${p[1]}</small></div>`).join("");
 $$("#studyPlan [data-plan]").forEach((el,i)=>{
  if(localStorage.getItem("maria_plan_"+i)==="1")el.style.opacity=".55";
- el.onclick=()=>{const done=el.style.opacity!=="0.55";el.style.opacity=done?".55":"";localStorage.setItem("maria_plan_"+i,done?"1":"0");if(done)toast("Muito bem! Tarefa concluída ✦")};
+ el.onclick=()=>{const done=el.style.opacity!=="0.55";el.style.opacity=done?".55":"";localStorage.setItem("maria_plan_"+i,done?"1":"0");if(done)toast("Muito bem! Tarefa concluída ✡")};
 });
 
 /* ============ Voz (Gemini Live) ============ */
