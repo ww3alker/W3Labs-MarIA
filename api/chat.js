@@ -3,10 +3,12 @@
 export const config = { runtime: "edge" };
 
 const MODELOS_GRATIS = [
-  "gpt-5.4:free", "gpt-5.4-mini:free", "gpt-4o:free",
-  "deepseek-v4-flash:free", "deepseek-v4.1-flash:free",
-  "llama-3.2-11b-vision:free", "mistral-small:free",
-  "qwen2.5-coder-32b:free", "gpt-oss-120b:free", "gpt-oss-20b:free",
+  "gpt-6:free", "gemini-3.5-flash-lite:free", "gemini-3.6-flash:free", "gemma-4-26b:free",
+  "gemini-3-flash:free", "gpt-6-luna:free", "gpt-5.4:free", "gpt-5.4-mini:free", "gpt-4o:free",
+  "deepseek-v4.1-flash:free", "deepseek-v4-flash:free", "claude-haiku-4.5:free",
+  "llama-3.3-70b:free", "qwen3-max:free", "mistral-large:free", "grok-4.1:free",
+  "nemotron-3-super-120b-a12b:free", "gpt-oss-120b:free", "gpt-oss-20b:free",
+  "qwen2.5-coder-32b:free", "llama-3.2-11b-vision:free", "mistral-small:free",
 ];
 
 export default async function handler(req) {
